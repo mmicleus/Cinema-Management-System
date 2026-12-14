@@ -55,3 +55,29 @@ Accounts created through the Register page get the `user` role. To create an acc
 5. Start the app and log in with the admin's **email** and password.
 
 Environment variables set with `$env:` only apply to the PowerShell window where you set them. If the command fails with "Set CinemaAdmin__Username, CinemaAdmin__Email, and CinemaAdmin__Password…", run `Get-ChildItem Env:CinemaAdmin*` in the same window to check that all three are set. In Command Prompt, use `set CinemaAdmin__Username=admin` instead; in Git Bash, use `export CinemaAdmin__Username=admin`.
+
+## Demo mode
+
+Demo mode lets visitors try the app without registering. When it is on, the login page shows two extra buttons:
+
+- **Quick user login** signs in as the demo customer `demo-user` (`demo.user@cinema-demo.test`).
+- **Quick admin login** signs in as the demo admin `demo-admin` (`demo.admin@cinema-demo.test`) and opens the admin pages.
+
+The app creates both accounts on startup if they don't exist. Their passwords are random and never shown: the buttons don't use a password, and the server only signs visitors into these accounts while demo mode is on. Turning demo mode off hides the buttons and makes the demo accounts unusable. Your own admin account (see [Create an admin account](#create-an-admin-account)) is separate and is never used by the demo buttons.
+
+To turn demo mode on locally, set `DEMO_MODE` to `true` in the same PowerShell window before starting the app:
+
+```powershell
+$env:DEMO_MODE = "true"
+dotnet run --project .\Server\BlazorCinemaMS.Server.csproj --launch-profile https
+```
+
+To keep it on for every local run, store it as a User Secret instead:
+
+```powershell
+dotnet user-secrets set "DEMO_MODE" "true" --project .\Server\BlazorCinemaMS.Server.csproj
+```
+
+In production, set the environment variable `DEMO_MODE=true` in your host's settings. On startup the log shows `Demo mode is on: quick user and admin logins are enabled.`
+
+**Warning:** in demo mode, anyone who opens the site can sign in as an admin and add, change, or delete movies, branches, and sessions. Only turn it on for a deployment with demo data.
