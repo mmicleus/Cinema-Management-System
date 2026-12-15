@@ -56,9 +56,13 @@
     min-width: 0;
 }
 
+    /* Fixed 2:3 box (same as the loading skeleton) so every poster is the same size,
+       even when the image isn't a portrait poster; object-fit crops instead of stretching. */
     .movie-poster > img[b-cnugcgbuoc] {
         width: 10rem;
-        height: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        background-color: #222;
     }
 
 

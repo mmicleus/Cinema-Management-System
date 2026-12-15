@@ -1,4 +1,5 @@
 ﻿using BlazorCinemaMS.Server.Helper.Utility;
+using BlazorCinemaMS.Shared.DTOs;
 using CinemaMS.Data;
 using CinemaMS.Interfaces;
 using CinemaMS.Models;
@@ -41,9 +42,31 @@ namespace CinemaMS.Repositories
 		{
             Branch branch = await _context.Branches.FirstOrDefaultAsync(b => b.Id == branchId);
 
+            if (branch == null) return false;
 
             return await DeleteBranch(branch);
 		}
+
+        // What deleting the branch would remove (the database cascades to all of it). Null if no such branch.
+        public async Task<BranchDeleteSummaryDTO?> GetDeleteSummaryAsync(int branchId)
+        {
+            string? name = await _context.Branches.Where(b => b.Id == branchId).Select(b => b.Name).FirstOrDefaultAsync();
+            if (name == null) return null;
+
+            DateTime now = DateTime.Now;
+            var sessions = _context.Sessions.Where(s => s.Venue.BranchId == branchId);
+            var bookings = _context.Bookings.Where(b => b.Session.Venue.BranchId == branchId);
+
+            return new BranchDeleteSummaryDTO
+            {
+                BranchName = name,
+                Venues = await _context.Venues.CountAsync(v => v.BranchId == branchId),
+                Sessions = await sessions.CountAsync(),
+                UpcomingSessions = await sessions.CountAsync(s => s.StartTime >= now),
+                Bookings = await bookings.CountAsync(),
+                UpcomingBookings = await bookings.CountAsync(b => b.Session.StartTime >= now)
+            };
+        }
 
 
 

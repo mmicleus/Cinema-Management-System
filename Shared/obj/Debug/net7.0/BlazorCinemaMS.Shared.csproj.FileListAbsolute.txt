@@ -1,15 +1,3 @@
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.deps.json
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.dll
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.pdb
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.GeneratedMSBuildEditorConfig.editorconfig
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.AssemblyInfoInputs.cache
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.AssemblyInfo.cs
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.csproj.CoreCompileInputs.cache
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.dll
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\refint\BlazorCinemaMS.Shared.dll
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.pdb
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\ref\BlazorCinemaMS.Shared.dll
-D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.csproj.AssemblyReference.cache
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.deps.json
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.dll
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\bin\Debug\net7.0\BlazorCinemaMS.Shared.pdb
@@ -18,20 +6,8 @@ H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.AssemblyInfoInputs.cache
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.AssemblyInfo.cs
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.csproj.CoreCompileInputs.cache
+H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.sourcelink.json
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.dll
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\refint\BlazorCinemaMS.Shared.dll
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.pdb
 H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\ref\BlazorCinemaMS.Shared.dll
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\demo-out\BlazorCinemaMS.Shared.deps.json
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\demo-out\BlazorCinemaMS.Shared.dll
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\demo-out\BlazorCinemaMS.Shared.pdb
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\fix-out\BlazorCinemaMS.Shared.deps.json
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\fix-out\BlazorCinemaMS.Shared.dll
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\fix-out\BlazorCinemaMS.Shared.pdb
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\sched-out\BlazorCinemaMS.Shared.deps.json
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\sched-out\BlazorCinemaMS.Shared.dll
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\sched-out\BlazorCinemaMS.Shared.pdb
-H:\Github projects\cinema management system\Cinema-Management-System\Shared\obj\Debug\net7.0\BlazorCinemaMS.Shared.sourcelink.json
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\client-out\BlazorCinemaMS.Shared.deps.json
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\client-out\BlazorCinemaMS.Shared.dll
-C:\Users\Marian\AppData\Local\Temp\claude\s\694944154993\scratchpad\client-out\BlazorCinemaMS.Shared.pdb

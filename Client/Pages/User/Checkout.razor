@@ -3,6 +3,7 @@
 @using System.Security.Claims;
 @using BlazorCinemaMS.Client.Services.UserService;
 @using System.Text.RegularExpressions;
+@using BlazorCinemaMS.Shared.Validation;
 @using Blazored.LocalStorage;
 @inject StateContainer stateContainer;
 @inject ISessionsService SessionsService;
@@ -14,27 +15,7 @@
 @inject ILocalStorageService LocalStorage
 
 
-@if (Message.Text != string.Empty)
-{
-    if (Message.Category == MessageCategory.Error)
-    {
-        <div class="alert alert-danger" role="alert">
-            @Message.Text
-        </div>
-    }
-    else if (Message.Category == MessageCategory.Warning)
-    {
-        <div class="alert alert-warning" role="alert">
-            @Message.Text
-        </div>
-    }
-    else if (Message.Category == MessageCategory.Success)
-    {
-        <div class="alert alert-success" role="alert">
-            @Message.Text
-        </div>
-    }
-}
+<AlertBar Message="Message" />
 
 
 <!-- Start of navbar -->
@@ -163,7 +144,11 @@
                             </div>
                             <div class="mb-3">
                                 <label for="creditcard" class="form-label">Credit Card Number</label>
-                                <InputText id="creditcard" @bind-Value="User.CardNumber" class="form-control" maxlength="19" placeholder="1111 1111 1111 1111"></InputText>
+                                <InputText id="creditcard" @bind-Value="User.CardNumber" class="form-control" maxlength="19" placeholder="4111 1111 1111 1111"></InputText>
+                                @if (!string.IsNullOrEmpty(SavedCardNumber))
+                                {
+                                    <div class="form-text">Last card used: @SavedCardNumber. Please re-enter the full number; we only keep the last 4 digits.</div>
+                                }
                                 <ValidationMessage For="@(() => User.CardNumber)" />
                             </div>
 
@@ -257,7 +242,7 @@
                             </div>
                             <div class="mb-3">
                                 <label for="creditcard" class="form-label">Credit Card Number</label>
-                                <InputText id="creditcard" @bind-Value="Customer.CardNumber" class="form-control" maxlength="19" placeholder="1111 1111 1111 1111"></InputText>
+                                <InputText id="creditcard" @bind-Value="Customer.CardNumber" class="form-control" maxlength="19" placeholder="4111 1111 1111 1111"></InputText>
                                 <ValidationMessage For="@(() => Customer.CardNumber)" />
                             </div>
 
@@ -329,6 +314,9 @@
 
     public UserVM User { get; set; } = new UserVM() { };
 
+    // Masked number of the card the user paid with last time (shown as a hint only).
+    public string? SavedCardNumber { get; set; }
+
     public AuthenticationState authState;
 
 
@@ -394,21 +382,23 @@
         User.Address = GetAddressClaim(user);
         User.Phone = GetPhoneNumberClaim(user);
 
+        // Only the masked number is ever saved, so the full number and the CVV are always typed in again.
+        User.CardNumber = null;
+        User.CVV = null;
+
         if(userService.GetUser() != null)
         {
             User.NameOnCard = string.IsNullOrEmpty(userService.GetUser().NameOnCard) ? null : userService.GetUser().NameOnCard;
-            User.CardNumber = string.IsNullOrEmpty(userService.GetUser().CreditCardNumber) ? null : userService.GetUser().CreditCardNumber;
+            SavedCardNumber = string.IsNullOrEmpty(userService.GetUser().CreditCardNumber) ? null : PaymentCard.Mask(userService.GetUser().CreditCardNumber);
             User.ExpYear = string.IsNullOrEmpty(userService.GetUser().ExpYear) ? null : userService.GetUser().ExpYear;
             User.ExpMonth = string.IsNullOrEmpty(userService.GetUser().ExpMonth) ? null : userService.GetUser().ExpMonth;
-            User.CVV = string.IsNullOrEmpty(userService.GetUser().CVV) ? null : userService.GetUser().CVV;
         }
         else
         {
             User.NameOnCard = null;
-            User.CardNumber = null;
+            SavedCardNumber = null;
             User.ExpYear = null;
             User.ExpMonth = null;
-            User.CVV = null;
         }
 
         
@@ -480,7 +470,7 @@
         Regex regex = new Regex(pattern);
 
 
-        return regex.IsMatch(User.CardNumber);
+        return User.CardNumber != null && regex.IsMatch(User.CardNumber);
     }
 
     public bool ValidCVV()
@@ -504,7 +494,7 @@
 
     public bool ValidExpMonth()
     {
-        string pattern = @"(^0[0-9]$)|(^1[0-2]$)";
+        string pattern = @"(^0[1-9]$)|(^1[0-2]$)";
         Regex regex = new Regex(pattern);
 
 
@@ -560,6 +550,15 @@
                 return;
             }
 
+            if (PaymentCard.IsExpired(User.ExpMonth, User.ExpYear))
+            {
+                ShowMessage(MessageCategory.Error, "Card Has Expired", 4);
+
+                ShowSpinner = false;
+
+                return;
+            }
+
 
             if (!ValidCVV())
             {
@@ -579,11 +578,11 @@
                         Address = GetAddressClaim(authState.User),
                         Email = GetEmailClaim(authState.User),
                         Phone = GetPhoneNumberClaim(authState.User),
+                        // No payment processor: only the masked number leaves the browser, and never the CVV.
                         NameOnCard = User.NameOnCard,
-                        CreditCardNumber = User.CardNumber,
+                        CreditCardNumber = PaymentCard.Mask(User.CardNumber),
                         ExpMonth = User.ExpMonth,
-                        ExpYear = User.ExpYear,
-                        CVV = User.CVV
+                        ExpYear = User.ExpYear
                     },
                     Seats = Seats,
                     SessionId = Session.Id,
@@ -629,6 +628,16 @@
     {
         ShowSpinner = true;
         BookingDTO bookingDTO;
+
+        // Card number format is checked by the CustomerVM attributes; expiry needs both fields.
+        if (PaymentCard.IsExpired(Customer.ExpMonth, Customer.ExpYear))
+        {
+            ShowMessage(MessageCategory.Error, "Card Has Expired", 4);
+
+            ShowSpinner = false;
+
+            return;
+        }
 
         
             CustomerDTO customerDTO = GetCustomerDTOFromCustomerVM(Customer);
@@ -683,11 +692,11 @@
                 Email = customerVM.Email,
                 Phone = customerVM.Phone,
                 Address = customerVM.Address,
+                // Masked number only, and never the CVV (see AppUserDTO).
                 NameOnCard = customerVM.NameOnCard,
-                CardNumber = customerVM.CardNumber,
+                CardNumber = PaymentCard.Mask(customerVM.CardNumber),
                 ExpMonth = customerVM.ExpMonth,
-                ExpYear = customerVM.ExpYear,
-                CVV = customerVM.CVV
+                ExpYear = customerVM.ExpYear
             };
     }
 

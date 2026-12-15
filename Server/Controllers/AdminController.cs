@@ -4,6 +4,7 @@ using BlazorCinemaMS.Server.Repositories.SharedRepository;
 using BlazorCinemaMS.Server.Services.EmailService;
 using BlazorCinemaMS.Server.Services.NetworkService;
 using BlazorCinemaMS.Shared.DTOs;
+using BlazorCinemaMS.Shared.Others;
 using BlazorCinemaMS.Shared.ViewModels;
 using CinemaMS.Helper.Schedule;
 using CinemaMS.Interfaces;
@@ -244,9 +245,26 @@ namespace BlazorCinemaMS.Server.Controllers
 
         [HttpDelete("branches/{id}")]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<bool> DeleteBranches(int id)
+        public async Task<ActionResult<bool>> DeleteBranches(int id)
         {
-            return await _branchRepo.DeleteBranchById(id);
+            // The demo admin is shared by every visitor in DEMO_MODE, and a delete cascades to all the
+            // branch's venues, sessions and bookings, so that account may not delete branches.
+            if (DemoAccountEmails.IsDemoAdmin(User.FindFirstValue(ClaimTypes.Email)))
+                return StatusCode(StatusCodes.Status403Forbidden,
+                    "The demo admin account can't delete branches. Sign in with your own admin account to delete one.");
+
+            if (await _branchRepo.GetDeleteSummaryAsync(id) is null)
+                return NotFound("Branch not found.");
+
+            return Ok(await _branchRepo.DeleteBranchById(id));
+        }
+
+        [HttpGet("branches/{id}/deleteSummary")]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<ActionResult<BranchDeleteSummaryDTO>> GetBranchDeleteSummary(int id)
+        {
+            var summary = await _branchRepo.GetDeleteSummaryAsync(id);
+            return summary is null ? NotFound("Branch not found.") : Ok(summary);
         }
 
 
@@ -310,6 +328,9 @@ namespace BlazorCinemaMS.Server.Controllers
             DateTime start = sessionVM.StartTime;
             DateTime end = start.AddMinutes(duration.Value);
 
+            if (start.Date < ScheduleGenerator.FirstDay)
+                return BadRequest("Start date must be tomorrow or later.");
+
             string? error = ScheduleRules.Validate(start, end, await _sessionRepo.GetVenueSessionTimesAsync(sessionVM.VenueId));
             if (error is not null)
                 return BadRequest(error);
@@ -348,6 +369,9 @@ namespace BlazorCinemaMS.Server.Controllers
 
             DateTime start = sessionVM.StartTime;
             DateTime end = start.AddMinutes(duration.Value);
+
+            if (start.Date < ScheduleGenerator.FirstDay)
+                return BadRequest("Start date must be tomorrow or later.");
 
             string? error = ScheduleRules.Validate(start, end, await _sessionRepo.GetVenueSessionTimesAsync(sessionVM.VenueId, id));
             if (error is not null)
@@ -391,6 +415,21 @@ namespace BlazorCinemaMS.Server.Controllers
         {
             var result = await _sessionRepo.GetAllSessionsCompleteAsync();
             var finalResult = result.Adapt<List<SessionDTO>>();
+
+            // Attach each booking's guest customer in one batch query, so the admin page doesn't
+            // need a request per booking. (Venues are [JsonIgnore] on SessionDTO; the client
+            // matches them from the branches list.)
+            // Materialize first: the mapped IEnumerable may build new objects on each enumeration.
+            foreach (var session in finalResult)
+                session.Bookings = session.Bookings?.ToList() ?? new List<BookingDTO>();
+
+            var bookings = finalResult.SelectMany(s => s.Bookings).ToList();
+            var customers = (await _sessionRepo.GetCustomersByBookingIdsAsync(bookings.Select(b => b.Id)))
+                .GroupBy(c => c.BookingId)
+                .ToDictionary(g => g.Key, g => g.First().Adapt<CustomerDTO>());
+
+            foreach (var booking in bookings)
+                booking.Customer = customers.GetValueOrDefault(booking.Id);
 
             return finalResult;
         }
@@ -461,18 +500,31 @@ namespace BlazorCinemaMS.Server.Controllers
 
 
         [HttpPost("confirmationEmail")]
-        public async Task SendConfirmationEmail([FromBody] string data)
+        public async Task<ActionResult<bool>> SendConfirmationEmail([FromBody] string data)
         {
-            SessionAndBookingDTO sessionAndBooking = JsonSerializer.Deserialize<SessionAndBookingDTO>(data);
+            SessionAndBookingDTO? sessionAndBooking;
+            try
+            {
+                sessionAndBooking = JsonSerializer.Deserialize<SessionAndBookingDTO>(data);
+            }
+            catch (JsonException)
+            {
+                return BadRequest("Invalid booking data.");
+            }
 
-            Venue venue = await _branchRepo.GetVenueByIdWithBranch(sessionAndBooking.Session.VenueId);
+            if (sessionAndBooking?.Session == null || sessionAndBooking.Booking == null
+                || (sessionAndBooking.Booking.User == null && sessionAndBooking.Booking.Customer == null))
+                return BadRequest("Invalid booking data.");
 
+            Venue? venue = await _branchRepo.GetVenueByIdWithBranch(sessionAndBooking.Session.VenueId);
+            if (venue == null)
+                return BadRequest("Venue not found.");
 
             sessionAndBooking.Session.Venue = venue.Adapt<VenueDTO>();
 
             EmailDTO email = _utility.GetEmail(sessionAndBooking);
 
-            _emailService.SendEmail(email);
+            return Ok(await _emailService.SendEmailAsync(email));
         }
 
 

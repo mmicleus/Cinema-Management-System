@@ -29,6 +29,8 @@ namespace CinemaMS.Interfaces
 
         Task<bool> DeleteBranchById(int branchId);
 
+        Task<BlazorCinemaMS.Shared.DTOs.BranchDeleteSummaryDTO?> GetDeleteSummaryAsync(int branchId);
+
 
 		Task<Venue> GetVenueByIdWithSeatsAsync(int venueId);
 

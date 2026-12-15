@@ -175,12 +175,16 @@ namespace CinemaMS.Helper
                 new Venue()
         {
             Capacity = 9,
+            NrOfRows = 3,
+            NrOfColumns = 3,
                     Name = "Screen 1",
                     Seats = SeatsV1
                 },
                 new Venue()
         {
             Capacity = 9,
+            NrOfRows = 3,
+            NrOfColumns = 3,
                     Name = "Screen 2",
                     Seats = SeatsV2
                 },
@@ -191,12 +195,16 @@ namespace CinemaMS.Helper
                 new Venue()
         {
             Capacity = 9,
+            NrOfRows = 3,
+            NrOfColumns = 3,
                     Name = "Screen 1",
                     Seats = SeatsV3
                 },
                 new Venue()
         {
             Capacity = 9,
+            NrOfRows = 3,
+            NrOfColumns = 3,
                     Name = "Screen 2",
                     Seats = SeatsV4
                 },

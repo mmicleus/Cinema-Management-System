@@ -6,27 +6,7 @@
 
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
 
-	@if (Message.Text != string.Empty)
-	{
-		if (Message.Category == MessageCategory.Error)
-		{
-			<div class="alert alert-danger" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Warning)
-		{
-			<div class="alert alert-warning" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Success)
-		{
-			<div class="alert alert-success" role="alert">
-				@Message.Text
-			</div>
-		}
-	}
+	<AlertBar Message="Message" />
 
 	 <Navbar></Navbar> 
 

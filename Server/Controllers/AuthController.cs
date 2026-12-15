@@ -60,8 +60,7 @@ namespace BlazorCinemaMS.Server.Controllers
                 NameOnCard = "",
                 CardNumber = "",
                 ExpMonth = "",
-                ExpYear = "",
-                CVV = ""
+                ExpYear = ""
             };
 
 

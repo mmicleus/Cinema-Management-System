@@ -1,5 +1,4 @@
-﻿using BlazorCinemaMS.Server.Models;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Text.Json.Serialization;
@@ -25,6 +24,7 @@ namespace CinemaMS.Models
 
 
         //-----------------  Credit Card Details ----------------
+        // Only the masked number ("**** **** **** 1234") and expiry are kept; the CVV is never stored.
 
         //[Required]
         public string? NameOnCard { get; set; }
@@ -39,9 +39,6 @@ namespace CinemaMS.Models
         //[Required]
         //[CreditCard(ErrorMessage = "Invalid Card Number")]
         public string? ExpYear { get; set; }
-
-        //[Required]
-        public string? CVV { get; set; }
 
 
         //-----------------  End of Credit Card Details ----------------

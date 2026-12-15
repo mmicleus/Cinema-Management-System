@@ -1,3 +1,4 @@
+using BlazorCinemaMS.Shared.Others;
 using CinemaMS.Data;
 using CinemaMS.Models;
 using Microsoft.AspNetCore.Identity;
@@ -15,8 +16,8 @@ namespace CinemaMS.Helper
 
         private static readonly DemoAccount[] Accounts =
         {
-            new(UserRoles.User, "demo-user", "demo.user@cinema-demo.test", "12 Demo Street, Springfield", "+1 555 0100"),
-            new(UserRoles.Admin, "demo-admin", "demo.admin@cinema-demo.test", "1 Admin Avenue, Springfield", "+1 555 0199")
+            new(UserRoles.User, "demo-user", DemoAccountEmails.User, "12 Demo Street, Springfield", "+1 555 0100"),
+            new(UserRoles.Admin, "demo-admin", DemoAccountEmails.Admin, "1 Admin Avenue, Springfield", "+1 555 0199")
         };
 
         public static bool IsEnabled(IConfiguration config) =>
@@ -40,8 +41,7 @@ namespace CinemaMS.Helper
                         NameOnCard = "",
                         CardNumber = "",
                         ExpMonth = "",
-                        ExpYear = "",
-                        CVV = ""
+                        ExpYear = ""
                     };
 
                     // Random password nobody knows: demo accounts are only reachable through the demo login.

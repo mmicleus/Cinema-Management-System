@@ -123,6 +123,14 @@ build_metadata.AdditionalFiles.CssScope = b-qdo1qmcopd
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxMYW5kaW5nUGFnZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-qzou8v3ea3
 
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/AlertBar.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXEFsZXJ0QmFyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-ohuj56vo6e
+
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/ConfirmDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXENvbmZpcm1EaWFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-bo1xrodee5
+
 [H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-prcmbxxmjs

@@ -8,22 +8,7 @@
 
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
 
-	@if (Message.Text != String.Empty)
-	{
-		@if (Message.Category == MessageCategory.Success)
-		{
-			<div class="alert alert-success" role="alert">
-				@((MarkupString)Message.Text)
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Error)
-		{
-			<div class="alert alert-danger" role="alert">
-				@((MarkupString)Message.Text)
-			</div>
-		}
-
-	}
+	<AlertBar Message="Message" />
 
 	 <Navbar></Navbar> 
 
@@ -171,12 +156,12 @@
 		{
 			await ShowMessage(
 				MessageCategory.Error,
-				result.ErrorMessage ?? $"Failed to add <b>{movie.title}</b> to the database.",
+				result.ErrorMessage ?? $"Failed to add \"{movie.title}\" to the database.",
 				4);
 		}
 		else
 		{
-			await ShowMessage(MessageCategory.Success, $"<b>{movie.title}</b> added to the database successfully.", 4);
+			await ShowMessage(MessageCategory.Success, $"\"{movie.title}\" added to the database successfully.", 4);
 		}
 	}
 

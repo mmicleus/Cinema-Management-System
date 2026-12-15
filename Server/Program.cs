@@ -375,9 +375,9 @@ void ConfigureMapster()
 	// Never send stored card details in mapped DTOs (e.g. bookings inside session data).
 	TypeAdapterConfig<AppUser, AppUserDTO>
 		.NewConfig()
-		.Ignore(d => d.NameOnCard, d => d.CreditCardNumber, d => d.ExpMonth, d => d.ExpYear, d => d.CVV);
+		.Ignore(d => d.NameOnCard, d => d.CreditCardNumber, d => d.ExpMonth, d => d.ExpYear);
 
 	TypeAdapterConfig<Customer, CustomerDTO>
 		.NewConfig()
-		.Ignore(d => d.NameOnCard, d => d.CardNumber, d => d.ExpMonth, d => d.ExpYear, d => d.CVV);
+		.Ignore(d => d.NameOnCard, d => d.CardNumber, d => d.ExpMonth, d => d.ExpYear);
 }

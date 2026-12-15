@@ -22,13 +22,13 @@ namespace BlazorCinemaMS.Shared.DTOs
 
 		public string NameOnCard { get; set; }
 
+		// Masked ("**** **** **** 1234") everywhere except while the user types it at checkout.
+		// There is no CVV here on purpose: it is never sent to the server or stored.
 		public string CreditCardNumber { get; set; }
 
 		public string ExpMonth { get; set; }
 
 		public string ExpYear { get; set; }
-
-		public string CVV { get; set; }
 
 		//public string? UserName { get; set; }
 

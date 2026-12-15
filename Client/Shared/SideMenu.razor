@@ -98,7 +98,8 @@
 
         await AuthStateProvider.GetAuthenticationStateAsync();
 
-        //StateHasChanged();
+        // Signed-in-only pages (admin, My Bookings) would show "not authorized" after logout.
+        _navManager.NavigateTo("/login");
     }
 
     void Login()

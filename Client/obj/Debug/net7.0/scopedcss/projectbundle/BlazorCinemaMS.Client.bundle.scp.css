@@ -351,9 +351,13 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
     min-width: 0;
 }
 
+    /* Fixed 2:3 box (same as the loading skeleton) so every poster is the same size,
+       even when the image isn't a portrait poster; object-fit crops instead of stretching. */
     .movie-poster > img[b-cnugcgbuoc] {
         width: 10rem;
-        height: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        background-color: #222;
     }
 
 
@@ -601,6 +605,130 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
     transition: 0.5s;
     font-family: 'Lato', sans-serif;
 }*/
+/* /Shared/AlertBar.razor.rz.scp.css */
+.alert-bar[b-ohuj56vo6e] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1080; /* above the navbar and Bootstrap dropdowns */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 3rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    animation: alert-bar-slide-down-b-ohuj56vo6e 0.25s ease-out;
+}
+
+.alert-bar-success[b-ohuj56vo6e] {
+    background-color: #198754;
+}
+
+.alert-bar-error[b-ohuj56vo6e] {
+    background-color: #dc3545;
+}
+
+.alert-bar-warning[b-ohuj56vo6e] {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.alert-bar-icon[b-ohuj56vo6e] {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+    .alert-bar-icon svg[b-ohuj56vo6e] {
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+
+.alert-bar-close[b-ohuj56vo6e] {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+    cursor: pointer;
+    opacity: 0.85;
+}
+
+    .alert-bar-close:hover[b-ohuj56vo6e],
+    .alert-bar-close:focus-visible[b-ohuj56vo6e] {
+        opacity: 1;
+    }
+
+@keyframes alert-bar-slide-down-b-ohuj56vo6e {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* /Shared/ConfirmDialog.razor.rz.scp.css */
+.confirm-backdrop[b-bo1xrodee5] {
+    position: fixed;
+    inset: 0;
+    z-index: 1070; /* below the AlertBar (1080), above the page and navbar */
+    background-color: rgba(0, 0, 0, 0.55);
+    animation: confirm-fade-in-b-bo1xrodee5 0.15s ease-out;
+}
+
+.confirm-dialog[b-bo1xrodee5] {
+    position: fixed;
+    z-index: 1075;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: #212529;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    animation: confirm-fade-in-b-bo1xrodee5 0.15s ease-out;
+}
+
+.confirm-title[b-bo1xrodee5] {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.confirm-body[b-bo1xrodee5] {
+    margin-bottom: 1.5rem;
+}
+
+.confirm-actions[b-bo1xrodee5] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+@keyframes confirm-fade-in-b-bo1xrodee5 {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
 /* /Shared/MainLayout.razor.rz.scp.css */
 .page[b-prcmbxxmjs] {
     position: relative;

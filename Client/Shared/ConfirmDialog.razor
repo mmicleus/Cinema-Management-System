@@ -1,0 +1,50 @@
+@* Modal "are you sure?" dialog, rendered by Blazor (no Bootstrap JS). The page owns the state:
+   it sets Visible, puts the warning in ChildContent and handles OnConfirm / OnCancel. *@
+
+@if (Visible)
+{
+	<div class="confirm-backdrop" @onclick="Cancel"></div>
+
+	<div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+		<h4 id="confirm-dialog-title" class="confirm-title">@Title</h4>
+
+		<div class="confirm-body">
+			@ChildContent
+		</div>
+
+		<div class="confirm-actions">
+			<button type="button" class="btn btn-secondary" disabled="@Busy" @onclick="Cancel">Cancel</button>
+			<button type="button" class="btn btn-danger" disabled="@(Busy || ConfirmDisabled)" @onclick="Confirm">
+				@if (Busy)
+				{
+					<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+				}
+				@ConfirmText
+			</button>
+		</div>
+	</div>
+}
+
+@code {
+	[Parameter] public bool Visible { get; set; }
+
+	[Parameter] public string Title { get; set; } = "Are you sure?";
+
+	[Parameter] public RenderFragment? ChildContent { get; set; }
+
+	[Parameter] public string ConfirmText { get; set; } = "Delete";
+
+	/// <summary>True while the confirmed action runs: both buttons are disabled and a spinner shows.</summary>
+	[Parameter] public bool Busy { get; set; }
+
+	/// <summary>Disables only the confirm button, e.g. while the details are still loading.</summary>
+	[Parameter] public bool ConfirmDisabled { get; set; }
+
+	[Parameter] public EventCallback OnConfirm { get; set; }
+
+	[Parameter] public EventCallback OnCancel { get; set; }
+
+	private Task Confirm() => Busy ? Task.CompletedTask : OnConfirm.InvokeAsync();
+
+	private Task Cancel() => Busy ? Task.CompletedTask : OnCancel.InvokeAsync();
+}

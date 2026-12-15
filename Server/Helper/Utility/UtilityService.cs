@@ -1,4 +1,5 @@
 ﻿using BlazorCinemaMS.Shared.DTOs;
+using BlazorCinemaMS.Shared.Validation;
 using BlazorCinemaMS.Shared.ViewModels;
 using CinemaMS.Data;
 using CinemaMS.Interfaces;
@@ -69,22 +70,21 @@ namespace BlazorCinemaMS.Server.Helper.Utility
         {
 
             return !(
-                user1.NameOnCard.Equals(user2.NameOnCard) &&
-                user1.CreditCardNumber.Equals(user2.CardNumber) &&
-                user1.ExpYear.Equals(user2.ExpYear) &&
-                user1.ExpMonth.Equals(user2.ExpMonth) &&
-                user1.CVV.Equals(user2.CVV)
-                );   
+                string.Equals(user1.NameOnCard, user2.NameOnCard) &&
+                string.Equals(PaymentCard.Mask(user1.CreditCardNumber), PaymentCard.Mask(user2.CardNumber)) &&
+                string.Equals(user1.ExpYear, user2.ExpYear) &&
+                string.Equals(user1.ExpMonth, user2.ExpMonth)
+                );
         }
 
 
+        // Saves the card the user just paid with: masked number and expiry only (never a full number or CVV).
         public void UpdateUser(AppUserDTO userDTO, AppUser user)
         {
             user.NameOnCard = userDTO.NameOnCard;
-            user.CardNumber = userDTO.CreditCardNumber;
+            user.CardNumber = PaymentCard.Mask(userDTO.CreditCardNumber);
             user.ExpYear = userDTO.ExpYear;
             user.ExpMonth = userDTO.ExpMonth;
-            user.CVV = userDTO.CVV;
         }
 
 
@@ -134,7 +134,8 @@ namespace BlazorCinemaMS.Server.Helper.Utility
             {
                 return new EmailDTO
                 {
-                    To = data.Booking.User.Username,
+                    // Email, not Username: usernames are letters/digits only and can't receive mail.
+                    To = data.Booking.User.Email,
                     Subject = "Order Confirmation",
                     Body = GetEmailBody(data)
                 };
@@ -160,10 +161,9 @@ namespace BlazorCinemaMS.Server.Helper.Utility
                 Address = user.Address,
                 Email = user.Email,
                 NameOnCard = user.NameOnCard,
-                CreditCardNumber = user.CardNumber,
+                CreditCardNumber = PaymentCard.Mask(user.CardNumber),
                 ExpMonth = user.ExpMonth,
-                ExpYear = user.ExpYear,
-                CVV = user.CVV
+                ExpYear = user.ExpYear
             };
         }
 
@@ -177,10 +177,9 @@ namespace BlazorCinemaMS.Server.Helper.Utility
                 Phone = customerDTO.Phone,
                 Address = customerDTO.Address,
                 NameOnCard = customerDTO.NameOnCard,
-                CardNumber = customerDTO.CardNumber,
+                CardNumber = PaymentCard.Mask(customerDTO.CardNumber),
                 ExpMonth = customerDTO.ExpMonth,
                 ExpYear = customerDTO.ExpYear,
-                CVV = customerDTO.CVV,
             };
         }
 

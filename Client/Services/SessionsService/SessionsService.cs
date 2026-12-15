@@ -13,7 +13,9 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 	{
 		private readonly HttpClient _httpClient;
 
-		public List<SessionDTO> Sessions { get; set; } = new List<SessionDTO>();	
+		public List<SessionDTO> Sessions { get; set; } = new List<SessionDTO>();
+
+		public List<BranchDTO> Branches { get; private set; } = new List<BranchDTO>();
 		public SessionsService(HttpClient client)
 		{
 			_httpClient = client;
@@ -125,33 +127,44 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 
         public async Task GetSessions()
         {
-            string url = "api/Admin/completeSessions";
-            string venueUrl = "api/Admin/venues/";
-            string branchUrl = "api/Admin/branches/";
+            // Two requests in parallel instead of ~2 per session + 1 per booking: the server attaches
+            // each booking's customer; venues/branches come from the branches list and are matched here
+            // (Venue is [JsonIgnore] on SessionDTO, so it isn't in the sessions response).
             List<SessionDTO> result;
-
-            //string branchAsString = JsonSerializer.Serialize(branch);
+            List<BranchDTO> branches;
 
             try
             {
-                result = await _httpClient.GetFromJsonAsync<List<SessionDTO>>(url);
+                var sessionsTask = _httpClient.GetFromJsonAsync<List<SessionDTO>>("api/Admin/completeSessions");
+                var branchesTask = _httpClient.GetFromJsonAsync<List<BranchDTO>>("api/Admin/branches");
+
+                result = await sessionsTask ?? new List<SessionDTO>();
+                branches = await branchesTask ?? new List<BranchDTO>();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 result = new List<SessionDTO>();
+                branches = new List<BranchDTO>();
             }
 
-            foreach(SessionDTO session in result)
+            var venuesById = new Dictionary<int, VenueDTO>();
+            foreach (BranchDTO branch in branches)
             {
-                session.Venue = await _httpClient.GetFromJsonAsync<VenueDTO>(venueUrl + session.VenueId);
-                session.Venue.Branch = await _httpClient.GetFromJsonAsync<BranchDTO>(branchUrl + session.Venue.BranchId);
-                if(session.Bookings != null) await GetCustomerForBookings(session.Bookings);
-
-
+                foreach (VenueDTO venue in branch.Venues ?? Enumerable.Empty<VenueDTO>())
+                {
+                    venue.Branch = branch;
+                    venuesById[venue.Id] = venue;
+                }
             }
-            
+
+            foreach (SessionDTO session in result)
+            {
+                if (venuesById.TryGetValue(session.VenueId, out var venue))
+                    session.Venue = venue;
+            }
 
             Sessions = result;
+            Branches = branches;
         }
 
 

@@ -172,6 +172,16 @@ namespace CinemaMS.Repositories
             return await _context.Customers.AsNoTracking().FirstOrDefaultAsync(c => c.BookingId == bookingId);
         }
 
+        // Batch version for the admin session list (one query instead of one per booking).
+        // No-tracking and no includes, so no navigation cycles reach the mapper.
+        public async Task<List<Customer>> GetCustomersByBookingIdsAsync(IEnumerable<int> bookingIds)
+        {
+            var ids = bookingIds.Distinct().ToList();
+            if (ids.Count == 0) return new List<Customer>();
+
+            return await _context.Customers.AsNoTracking().Where(c => ids.Contains(c.BookingId)).ToListAsync();
+        }
+
 
 
 

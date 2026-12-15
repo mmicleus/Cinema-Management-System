@@ -2,33 +2,55 @@
 @using Microsoft.AspNetCore.Authorization;
 @attribute [Authorize(Roles = "admin")]
 
+@using BlazorCinemaMS.Shared.Others;
 @inject IBranchesService branchesService
 @inject IJSRuntime Javascript
 @inject NavigationManager navManager
+@inject AuthenticationStateProvider AuthStateProvider
 
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
 
-	@if (Message.Text != string.Empty)
-	{
-		if (Message.Category == MessageCategory.Error)
+	<AlertBar Message="Message" />
+
+	<ConfirmDialog Visible="ShowDeleteDialog"
+				   Title="Delete branch?"
+				   ConfirmText="Delete branch"
+				   Busy="DeleteBusy"
+				   ConfirmDisabled="SummaryLoading"
+				   OnConfirm="ConfirmDelete"
+				   OnCancel="CancelDelete">
+		@if (SummaryLoading)
 		{
-			<div class="alert alert-danger" role="alert">
-				@Message.Text
-			</div>
+			<p class="mb-0"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Checking what this branch contains…</p>
 		}
-		else if (Message.Category == MessageCategory.Warning)
+		else if (DeleteSummary != null)
 		{
-			<div class="alert alert-warning" role="alert">
-				@Message.Text
-			</div>
+			<p>
+				Delete <b>@DeleteSummary.BranchName</b>? This permanently removes
+				@Plural(DeleteSummary.Venues, "venue"),
+				@Plural(DeleteSummary.Sessions, "session") (@DeleteSummary.UpcomingSessions upcoming)
+				and @Plural(DeleteSummary.Bookings, "booking").
+			</p>
+			@if (DeleteSummary.UpcomingBookings > 0)
+			{
+				<p class="text-danger fw-bold mb-0">
+					@Plural(DeleteSummary.UpcomingBookings, "booking") @(DeleteSummary.UpcomingBookings == 1 ? "is" : "are")
+					for upcoming sessions, and those customers will lose their tickets.
+				</p>
+			}
+			else
+			{
+				<p class="text-muted mb-0">This can't be undone.</p>
+			}
 		}
-		else if (Message.Category == MessageCategory.Success)
+		else
 		{
-			<div class="alert alert-success" role="alert">
-				@Message.Text
-			</div>
+			<p>
+				Delete <b>@BranchToDeleteName</b>? This permanently removes all its venues, sessions and bookings.
+				This can't be undone.
+			</p>
 		}
-	}
+	</ConfirmDialog>
 
 	 <Navbar></Navbar> 
 
@@ -57,7 +79,11 @@
 					}
 					else
 					{
-						<h3 class="mb-5">Branches</h3>
+						<h3 class="@(IsDemoAdmin ? "mb-2" : "mb-5")">Branches</h3>
+						@if (IsDemoAdmin)
+						{
+							<p class="text-muted mb-5">Demo admin: you can add and edit branches, but not delete them.</p>
+						}
 						<div class="container">
 							<div class="row">
 
@@ -77,7 +103,11 @@
 															<path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z" />
 														</svg>
 													</button>
-													<button @onclick="(()=>{DeleteBranch(branch.Id);})" class="me-1">
+													<button @onclick="(() => AskToDeleteBranch(branch))" class="me-1"
+														disabled="@IsDemoAdmin"
+														style="@(IsDemoAdmin ? "opacity:0.4;cursor:not-allowed;" : "")"
+														title="@(IsDemoAdmin ? "Deleting branches is disabled for the demo admin account" : "Delete branch")"
+														aria-label="Delete branch">
 														<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
 															<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
 														</svg>
@@ -165,25 +195,75 @@
 	}
 
 
+	// The shared demo admin can't delete branches (the server refuses too): a delete cascades to
+	// every venue, session and booking of the branch, for all visitors.
+	public bool IsDemoAdmin { get; set; }
+
+	// Confirmation dialog state.
+	private bool ShowDeleteDialog;
+	private bool DeleteBusy;
+	private bool SummaryLoading;
+	private int BranchToDeleteId;
+	private string BranchToDeleteName = string.Empty;
+	private BranchDeleteSummaryDTO? DeleteSummary;
+
+	// ✖ clicked: open the dialog and load what the delete would remove.
+	public async Task AskToDeleteBranch(BranchDTO branch)
+	{
+		if (IsDemoAdmin) return;
+
+		BranchToDeleteId = branch.Id;
+		BranchToDeleteName = branch.Name;
+		DeleteSummary = null;
+		SummaryLoading = true;
+		ShowDeleteDialog = true;
+		StateHasChanged();
+
+		DeleteSummary = await branchesService.GetDeleteSummary(branch.Id);
+		SummaryLoading = false;
+	}
+
+	private void CancelDelete()
+	{
+		ShowDeleteDialog = false;
+	}
+
+	private async Task ConfirmDelete()
+	{
+		DeleteBusy = true;
+		await DeleteBranch(BranchToDeleteId);
+		DeleteBusy = false;
+		ShowDeleteDialog = false;
+	}
+
 	public async Task DeleteBranch(int branchId)
 	{
-		bool success = await branchesService.DeleteBranch(branchId);
+		var (ok, error) = await branchesService.DeleteBranch(branchId);
 
-		if (success)
+		if (ok)
 		{
-			ShowMessage(MessageCategory.Success,"Branch Deleted Successfully",4);
-			await branchesService.GetAllBranches();
+			// Remove the card locally instead of reloading every branch (branchesWithSessions is slow),
+			// and before showing the message, whose next redraw only comes when it hides 4 s later.
+			branchesService.Branches = branchesService.Branches.Where(b => b.Id != branchId).ToList();
+
+			_ = ShowMessage(MessageCategory.Success, "Branch Deleted Successfully", 4);
 		}
 		else
 		{
-			ShowMessage(MessageCategory.Error, "Something Went Wrong", 4);
+			_ = ShowMessage(MessageCategory.Error, error ?? "Something Went Wrong", 4);
 		}
 	}
+
+	private static string Plural(int count, string word) => $"{count} {word}{(count == 1 ? "" : "s")}";
 
 
 
 	protected override async Task OnInitializedAsync()
 	{
+		var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+		string? email = authState.User.Claims.FirstOrDefault(c => c.Type.EndsWith("emailaddress"))?.Value;
+		IsDemoAdmin = DemoAccountEmails.IsDemoAdmin(email);
+
 		ShowSpinner = true;
 		await branchesService.GetAllBranches();
 		ShowSpinner = false;

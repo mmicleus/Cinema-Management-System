@@ -28,7 +28,7 @@ namespace BlazorCinemaMS.Shared.DTOs
       //  [Required]
         public string NameOnCard { get; set; }
 
-     //   [Required]
+        // Masked ("**** **** **** 1234"). No CVV on purpose: it is never sent to the server or stored.
         public string CardNumber { get; set; }
 
      //   [Required]
@@ -38,9 +38,6 @@ namespace BlazorCinemaMS.Shared.DTOs
        // [Required]
         //[CreditCard(ErrorMessage = "Invalid Card Number")]
         public string ExpYear { get; set; }
-
-      //  [Required]
-        public string CVV { get; set; }
 
 
         //-----------------  End of Credit Card Details ----------------

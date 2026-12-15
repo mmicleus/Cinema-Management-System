@@ -38,7 +38,7 @@ namespace BlazorCinemaMS.Shared.ViewModels
         public string CardNumber { get; set; }
 
         [Required(ErrorMessage = "Expiry Month Required")]
-        [RegularExpression(@"(^0[0-9]$)|(^1[0-2]$)", ErrorMessage = "Invalid Month")]
+        [RegularExpression(@"(^0[1-9]$)|(^1[0-2]$)", ErrorMessage = "Invalid Month")]
         //[CreditCard(ErrorMessage = "Invalid Card Number")]
         public string ExpMonth { get; set; }
 
@@ -47,6 +47,7 @@ namespace BlazorCinemaMS.Shared.ViewModels
         //[CreditCard(ErrorMessage = "Invalid Card Number")]
         public string ExpYear { get; set; }
 
+        // Checked in the form only: never sent to the server or stored.
         [Required(ErrorMessage = "CVV Required")]
         [RegularExpression(@"^\d{3}$", ErrorMessage = "Invalid CVV")]
         //[CreditCard(ErrorMessage = "Invalid Card Number")]

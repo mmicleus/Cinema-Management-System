@@ -12,16 +12,24 @@
 			
 
 
-			<div class="dropdown">
-				<button class="btn btn-secondary dropdown-toggle me-2 " type="button" data-bs-toggle="dropdown" aria-expanded="false">
+			@if (context.User.IsInRole("admin"))
+			{
+				@* Admins don't book seats, so no "My Bookings" menu: just show who is signed in. *@
+				<span class="btn btn-secondary me-2" style="cursor:default;">
 					<span class="text-light">@context.User.Claims.First(c => c.Type.EndsWith("emailaddress")).Value</span>
-				</button>
-				<ul class="dropdown-menu w-100">
-					<li><a class="dropdown-item" href="/userBookings">My Bookings</a></li>
-	@* 				<li><a class="dropdown-item" href="#">Another action</a></li>
-					<li><a class="dropdown-item" href="#">Something else here</a></li> *@
-				</ul>
-			</div>
+				</span>
+			}
+			else
+			{
+				<div class="dropdown">
+					<button class="btn btn-secondary dropdown-toggle me-2 " type="button" data-bs-toggle="dropdown" aria-expanded="false">
+						<span class="text-light">@context.User.Claims.First(c => c.Type.EndsWith("emailaddress")).Value</span>
+					</button>
+					<ul class="dropdown-menu w-100">
+						<li><a class="dropdown-item" href="/userBookings">My Bookings</a></li>
+					</ul>
+				</div>
+			}
 
 
 
@@ -52,10 +60,9 @@
 		await LocalStorage.RemoveItemAsync("user");
 		_userService.DeleteUser();
 
-
-
 		await AuthStateProvider.GetAuthenticationStateAsync();
 
-		//StateHasChanged();
+		// Signed-in-only pages (admin, My Bookings) would show "not authorized" after logout.
+		NavigationManager.NavigateTo("/login");
 	}
 }

@@ -8,6 +8,9 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 
 		List<SessionDTO> Sessions { get; set; }
 
+		/// <summary>Branches with their venues (no sessions), loaded by GetSessions(); used for the filters.</summary>
+		List<BranchDTO> Branches { get; }
+
         /// <returns>Ok, or the server's validation message in Error.</returns>
         Task<(bool Ok, string? Error)> AddSession(SessionVM sessionVM);
 

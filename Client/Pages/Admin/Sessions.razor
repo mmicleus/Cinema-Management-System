@@ -11,27 +11,7 @@
 
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
 
-	@if (Message.Text != string.Empty)
-	{
-		if (Message.Category == MessageCategory.Error)
-		{
-			<div class="alert alert-danger" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Warning)
-		{
-			<div class="alert alert-warning" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Success)
-		{
-			<div class="alert alert-success" role="alert">
-				@Message.Text
-			</div>
-		}
-	}
+	<AlertBar Message="Message" />
 
 	 <Navbar></Navbar> 
 
@@ -87,7 +67,7 @@
 										<InputSelect id="BranchId" ValueExpression="@(()=>Filters.BranchId)" Value="@Filters.BranchId" ValueChanged="@((int branchId) => OnBranchSelected(branchId))" class="form-control">
 
 											<option value=0 selected>----- SELECT BRANCH -----</option>
-											@foreach (var branch in BranchesService.Branches)
+											@foreach (var branch in SessionsService.Branches)
 											{
 												<option value="@branch.Id">@branch.Name</option>
 											}
@@ -194,7 +174,8 @@
 						</div>
 
 
-						<h3 class="mb-4 mt-4">Sessions</h3>
+						<h3 class="mb-1 mt-4">Sessions</h3>
+						<p class="text-muted mb-4">Showing @SessionsOnDisplay.Count session(s)</p>
 
 						<div class="container">
 							<div class="row">
@@ -204,13 +185,18 @@
 										<div class="card pt-3 pb-3" style="background-color:lightgray;box-shadow:rgba(0, 0, 0, 0.35) 0px 5px 15px;">
 
 											<div class="d-flex justify-content-end">
-												<button @onclick="(()=>{ShowSessionDetails(session.Id);})" class="me-1">
+												<button @onclick="(()=>{ShowSessionDetails(session.Id);})" class="me-1" title="View bookings" aria-label="View bookings">
+													<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+														<path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
+														<path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m11.5 0a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0" />
+													</svg>
+												</button>
+												<button @onclick="@(() => NavManager.NavigateTo($"/Admin/EditSession/{session.Id}"))" class="me-1" title="Edit session" aria-label="Edit session">
 													<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-fill" viewBox="0 0 16 16">
 														<path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z" />
 													</svg>
 												</button>
-												<button @onclick="@(() => NavManager.NavigateTo($"/Admin/EditSession/{session.Id}"))" class="me-1" title="Edit session">Edit</button>
-												<button @onclick="(()=>{DeleteSession(session.Id);})" class="me-1">
+												<button @onclick="(() => DeleteSession(session.Id))" class="me-1" title="Delete session" aria-label="Delete session">
 													<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
 														<path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
 													</svg>
@@ -228,9 +214,9 @@
 
 														<h3><b>@session.Movie.Title</b></h3>
 
-														<img class="card-img mb-3 mt-2" src="@session.Movie.BackdropPath" />
+														<img class="card-img mb-3 mt-2" src="@session.Movie.BackdropPath" loading="lazy" decoding="async" alt="@session.Movie.Title" />
 
-														<h5 class="card-title"><b>@session.Venue.Branch.Name - @session.Venue.Name </b></h5>
+														<h5 class="card-title"><b>@session.Venue?.Branch?.Name - @session.Venue?.Name </b></h5>
 
 														<h6 class="card-subtitle mb-2 text-muted">@session.StartTime.ToString("MM/dd/yyyy")</h6>
 														<h6 class="card-subtitle mb-2 text-muted">
@@ -330,21 +316,15 @@
 	protected override async Task OnInitializedAsync()
 	{
 		ShowSpinner = true;
-		await SessionsService.GetSessions();
+
+		// Sessions (+ the branches/venues used by the filters) and the movie list load in parallel.
+		await Task.WhenAll(SessionsService.GetSessions(), MoviesService.GetAllMovies());
+
 		ShowSpinner = false;
 
-		SessionsOnDisplay = SessionsService.Sessions;
-		SessionsOnDisplay = SessionsOnDisplay.OrderBy(s => s.StartTime).ToList();
-
-		await BranchesService.GetAllBranches();
-
-		// if(BranchesService.Branches != null && BranchesService.Branches.Count() > 0)
-		// {
-		// 	SelectedBranch = BranchesService.Branches.ToList()[0];
-		// 	Filters.BranchId = SelectedBranch.Id;
-		// }
-
-		await MoviesService.GetAllMovies();
+		// Default view: today onwards. Clearing "From" in the filters shows past sessions too.
+		Filters.FromDate = DateTime.Today;
+		await SearchSessions();
 	}
 
 	public void OnShowFiltersClicked()
@@ -362,7 +342,8 @@
 	{
 		SessionsOnDisplay = SessionsService.Sessions;
 
-		if (Filters.MovieId == 0 && Filters.BranchId == 0 && Filters.VenueId == 0 && Filters.FromDate == null && Filters.ToDate == null){ 
+		if (Filters.MovieId == 0 && Filters.BranchId == 0 && Filters.VenueId == 0 && Filters.FromDate == null && Filters.ToDate == null){
+			SessionsOnDisplay = SessionsOnDisplay.OrderBy(s => s.StartTime).ToList();
 			return;
 		}
 
@@ -373,7 +354,7 @@
 
 		if (Filters.BranchId != 0)
 		{
-			SessionsOnDisplay = SessionsOnDisplay.Where(s => s.Venue.Branch.Id == Filters.BranchId).ToList();
+			SessionsOnDisplay = SessionsOnDisplay.Where(s => s.Venue?.BranchId == Filters.BranchId).ToList();
 		}
 
 		if (Filters.VenueId != 0)
@@ -436,7 +417,7 @@
 	public async Task OnBranchSelected(int branchId)
 	{
 		Filters.BranchId = branchId;
-		SelectedBranch = BranchesService.GetBranchById(branchId);
+		SelectedBranch = SessionsService.Branches.FirstOrDefault(b => b.Id == branchId);
 
 		Filters.VenueId = 0;
 	}
@@ -473,22 +454,22 @@
 	// }
 
 
-	public async void DeleteSession(int sessionId)
+	public async Task DeleteSession(int sessionId)
 	{
 		bool success = await SessionsService.DeleteSession(sessionId);
 
 		if (success)
 		{
-			ShowMessage(MessageCategory.Success, "Session Deleted Successfully", 4);
-
+			// Remove the card before showing the message: ShowMessage redraws the page straight
+			// away, and the next redraw only comes when the message is hidden 4 seconds later.
 			SessionsService.DeleteLocalSession(sessionId);
-			SessionsOnDisplay.Remove(SessionsOnDisplay.FirstOrDefault(s => s.Id == sessionId));
+			SessionsOnDisplay.RemoveAll(s => s.Id == sessionId);
 
-		//	await SessionsService.GetSessions();
+			_ = ShowMessage(MessageCategory.Success, "Session Deleted Successfully", 4);
 		}
 		else
 		{
-			ShowMessage(MessageCategory.Error, "Something Went Wrong", 4);
+			_ = ShowMessage(MessageCategory.Error, "Something Went Wrong", 4);
 		}
 	}
 

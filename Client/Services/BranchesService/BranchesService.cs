@@ -63,22 +63,47 @@ namespace BlazorCinemaMS.Client.Services.BranchesService
 		}
 
 
-		public async Task<bool> DeleteBranch(int branchId)
+		public async Task<(bool Ok, string? Error)> DeleteBranch(int branchId)
 		{
-			string url = $"api/Admin/branches/{branchId}";
-			bool result;
-
-			//string branchAsString = JsonSerializer.Serialize(branch);
-
 			try
 			{
-				result = await _httpClient.DeleteFromJsonAsync<bool>(url);
+				var response = await _httpClient.DeleteAsync($"api/Admin/branches/{branchId}");
+
+				if (response.IsSuccessStatusCode)
+					return (await response.Content.ReadFromJsonAsync<bool>(), null);
+
+				// Refusals (403 for the demo admin, 404) carry the message as the body.
+				string body = await response.Content.ReadAsStringAsync();
+				string? error = null;
+
+				if (response.Content.Headers.ContentType?.MediaType == "text/plain")
+				{
+					error = body;
+				}
+				else if (body.TrimStart().StartsWith("\""))
+				{
+					try { error = JsonSerializer.Deserialize<string>(body); }
+					catch (JsonException) { }
+				}
+
+				return (false, string.IsNullOrWhiteSpace(error) ? null : error);
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				return false;
+				return (false, null);
 			}
-			return result;
+		}
+
+		public async Task<BranchDeleteSummaryDTO?> GetDeleteSummary(int branchId)
+		{
+			try
+			{
+				return await _httpClient.GetFromJsonAsync<BranchDeleteSummaryDTO>($"api/Admin/branches/{branchId}/deleteSummary");
+			}
+			catch (Exception)
+			{
+				return null;
+			}
 		}
 
 

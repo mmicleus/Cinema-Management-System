@@ -21,6 +21,8 @@ namespace CinemaMS.Interfaces
 
         Task<Customer> GetCustomerByBookingId(int bookingId);
 
+        Task<List<Customer>> GetCustomersByBookingIdsAsync(IEnumerable<int> bookingIds);
+
         Seat GetSeatById(int seatId);
 
        // Task<IEnumerable<Session>> GetAllSessionsAsync();

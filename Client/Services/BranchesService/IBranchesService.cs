@@ -9,7 +9,11 @@ namespace BlazorCinemaMS.Client.Services.BranchesService
 		IEnumerable<BranchDTO> Branches { get; set; }
 		Task<bool> AddBranch(BranchVM branch);
 
-		Task<bool> DeleteBranch(int branchId);
+		/// <returns>Ok, or the server's message in Error (e.g. the demo admin isn't allowed to delete).</returns>
+		Task<(bool Ok, string? Error)> DeleteBranch(int branchId);
+
+		/// <summary>What deleting the branch would remove; null if it couldn't be loaded.</summary>
+		Task<BranchDeleteSummaryDTO?> GetDeleteSummary(int branchId);
 
 		IEnumerable<VenueDTO> Venues { get; set; }
 

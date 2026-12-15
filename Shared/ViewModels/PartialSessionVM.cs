@@ -4,13 +4,15 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BlazorCinemaMS.Shared.Validation;
 
 namespace BlazorCinemaMS.Shared.ViewModels
 {
 	public class PartialSessionVM
 	{
 		[Required(ErrorMessage = "Start Date  Required")]
-		public DateTime StartDate { get; set; } = new DateTime();
+		[FromTomorrow(ErrorMessage = "Start date must be tomorrow or later.")]
+		public DateTime StartDate { get; set; } = DateTime.Today.AddDays(1);
 
 		
 

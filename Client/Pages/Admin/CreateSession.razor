@@ -15,27 +15,7 @@
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
 
 
-	@if (Message.Text != string.Empty)
-	{
-		if (Message.Category == MessageCategory.Error)
-		{
-			<div class="alert alert-danger" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Warning)
-		{
-			<div class="alert alert-warning" role="alert">
-				@Message.Text
-			</div>
-		}
-		else if (Message.Category == MessageCategory.Success)
-		{
-			<div class="alert alert-success" role="alert">
-				@Message.Text
-			</div>
-		}
-	}
+	<AlertBar Message="Message" />
 
 	 <Navbar></Navbar> 
 
@@ -105,7 +85,7 @@
 
 									<div class="mb-2">
 										<label for="startDate"><b>Start Date</b></label>
-										<InputDate id="startDate" @bind-Value="PartialSession.StartDate" />
+										<InputDate id="startDate" @bind-Value="PartialSession.StartDate" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
 										<ValidationMessage For="@(()=>PartialSession.StartDate)" />
 									</div>
 									<div class="mb-2">
@@ -424,6 +404,9 @@
 	// Returns null when the time is valid, otherwise the message to show.
 	public string? ValidTimeInterval()
 	{
+		if (PartialSession.StartDate.Date < DateTime.Today.AddDays(1))
+			return "Start date must be tomorrow or later";
+
 		if (string.IsNullOrWhiteSpace(PartialSession.StartTime))
 			return "Start time not selected";
 
