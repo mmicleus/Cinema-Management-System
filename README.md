@@ -81,3 +81,40 @@ dotnet user-secrets set "DEMO_MODE" "true" --project .\Server\BlazorCinemaMS.Ser
 In production, set the environment variable `DEMO_MODE=true` in your host's settings. On startup the log shows `Demo mode is on: quick user and admin logins are enabled.`
 
 **Warning:** in demo mode, anyone who opens the site can sign in as an admin and add, change, or delete movies, branches, and sessions. Only turn it on for a deployment with demo data.
+## Automatic timetable
+
+The server builds the timetable (sessions) for every venue for the **14 days starting tomorrow**.
+
+**Rules** (used by the generator and checked by the server whenever an admin adds or edits a session):
+
+1. Start time between 11:00 and 22:30.
+2. Sessions in the same venue can't overlap.
+3. At least 20 minutes between sessions in the same venue.
+
+The generator starts each day at 11:00, follows each movie with the 20-minute gap (rounded up to the next quarter hour), and rotates movies between venues and days. Generated sessions get the standard prices: Economy 4, Standard 7, Premium 10.
+
+**When it runs:**
+
+| When | What happens |
+|---|---|
+| Every day at 00:00 (server time) | Generates the new 14th day for all venues. |
+| App startup | Catch-up: fills any day in the 14-day window where a venue has no sessions (for example after the app was asleep at midnight). Days that already have sessions are left alone. |
+| An admin adds a venue to a branch | That venue gets its 14 days straight away. |
+| Command line (below) | Overrides the whole 14-day window. |
+
+**Regenerate from the command line.** Stop the app, then run from the `Cinema-Management-System` folder:
+
+```powershell
+dotnet run --project .\Server\BlazorCinemaMS.Server.csproj --launch-profile https -- generateschedule
+```
+
+It replaces every session in the window that has **no bookings**, keeps sessions that have bookings and schedules around them, prints a summary, and exits. Sessions outside the window are not touched.
+
+**Admins** can still add, edit (the **Edit** button on the Sessions page) and delete any session. Adding and editing are checked against the rules above. A session with bookings can't be moved to another venue, because its booked seats belong to that venue.
+
+**Settings** (environment variables, or User Secrets with `:` instead of `__`):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `Schedule__Enabled` | `true` | `false` turns off the startup catch-up and the midnight run. |
+| `Schedule__Days` | `14` | How many days, starting tomorrow, to keep scheduled. |
