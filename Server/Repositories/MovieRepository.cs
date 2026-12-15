@@ -16,6 +16,11 @@ namespace CinemaMS.Repositories
 
         public bool Add(Movie movie)
         {
+            if (_context.Movies.Any(existingMovie => existingMovie.MovieDbId == movie.MovieDbId))
+            {
+                return false;
+            }
+
             _context.Movies.Add(movie);
 
             return Save();
@@ -63,6 +68,11 @@ namespace CinemaMS.Repositories
         public async Task<Movie> GetMovieByTitleAsync(string title)
         {
             return await _context.Movies.Include(m => m.Genres).FirstOrDefaultAsync(i => i.Title == title);
+        }
+
+        public async Task<bool> ExistsByMovieDbIdAsync(int movieDbId)
+        {
+            return await _context.Movies.AnyAsync(movie => movie.MovieDbId == movieDbId);
         }
 
         public bool Save()

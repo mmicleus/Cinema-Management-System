@@ -20,24 +20,53 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 		}
 
 
-		public async Task<bool> AddSession(SessionVM sessionVM)
+		public async Task<(bool Ok, string? Error)> AddSession(SessionVM sessionVM)
 		{
-			string url = "api/Admin/sessions";
-			bool result;
-
-			//string branchAsString = JsonSerializer.Serialize(branch);
-
 			try
 			{
-				var response = await _httpClient.PostAsJsonAsync(url, sessionVM);
-
-				result = await response.Content.ReadAsAsync<bool>();
+				var response = await _httpClient.PostAsJsonAsync("api/Admin/sessions", sessionVM);
+				return await ReadSessionResultAsync(response);
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				return false;
+				return (false, null);
 			}
-			return result;
+		}
+
+		public async Task<(bool Ok, string? Error)> UpdateSession(int sessionId, SessionVM sessionVM)
+		{
+			try
+			{
+				var response = await _httpClient.PutAsJsonAsync($"api/Admin/sessions/{sessionId}", sessionVM);
+				return await ReadSessionResultAsync(response);
+			}
+			catch (Exception)
+			{
+				return (false, null);
+			}
+		}
+
+		// Success returns true; a rule violation returns 400 with the message as the body.
+		private static async Task<(bool Ok, string? Error)> ReadSessionResultAsync(HttpResponseMessage response)
+		{
+			if (response.IsSuccessStatusCode)
+				return (await response.Content.ReadFromJsonAsync<bool>(), null);
+
+			string body = await response.Content.ReadAsStringAsync();
+			string? error = null;
+
+			if (response.Content.Headers.ContentType?.MediaType == "text/plain")
+			{
+				error = body;
+			}
+			else if (body.TrimStart().StartsWith("\""))
+			{
+				// The message sent as a JSON string. Anything else (e.g. a problem object) is ignored.
+				try { error = JsonSerializer.Deserialize<string>(body); }
+				catch (JsonException) { }
+			}
+
+			return (false, string.IsNullOrWhiteSpace(error) ? null : error);
 		}
 
 

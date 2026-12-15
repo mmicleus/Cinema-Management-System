@@ -105,7 +105,7 @@
     {
         string url = _navManager.Uri;
 
-        _stateContainer.ObjectTunnel.Add(url.GetHashCode(), url);
+        _stateContainer.ObjectTunnel[url.GetHashCode()] = url;
 
         _navManager.NavigateTo($"login/{url.GetHashCode()}");
     }

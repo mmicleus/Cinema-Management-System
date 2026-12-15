@@ -8,7 +8,10 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 
 		List<SessionDTO> Sessions { get; set; }
 
-        Task<bool> AddSession(SessionVM sessionVM);
+        /// <returns>Ok, or the server's validation message in Error.</returns>
+        Task<(bool Ok, string? Error)> AddSession(SessionVM sessionVM);
+
+        Task<(bool Ok, string? Error)> UpdateSession(int sessionId, SessionVM sessionVM);
 
 		Task GetSessions();
 

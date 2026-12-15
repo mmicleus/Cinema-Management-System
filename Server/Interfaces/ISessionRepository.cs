@@ -48,6 +48,13 @@ namespace CinemaMS.Interfaces
 
         Task<bool> DeleteSessionByIdAsync(int sessionId);
 
+        /// <summary>Start/end times of the venue's sessions, optionally leaving one session out (when editing it).</summary>
+        Task<List<(DateTime Start, DateTime End)>> GetVenueSessionTimesAsync(int venueId, int? excludeSessionId = null);
+
+        Task<bool> HasBookingsAsync(int sessionId);
+
+        Task<int?> GetMovieDurationAsync(int movieId);
+
 
 
 

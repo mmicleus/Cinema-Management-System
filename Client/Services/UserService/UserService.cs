@@ -28,13 +28,13 @@ namespace BlazorCinemaMS.Client.Services.UserService
         }
 
         public async Task UpdateUser() {
-            string url = "api/Auth/user/";
+            string url = "api/Auth/me";
 
             if (this.User == null) return;
 
             try
             {
-                this.User = await _httpClient.GetFromJsonAsync<AppUserDTO>(url + this.User.Email);
+                this.User = await _httpClient.GetFromJsonAsync<AppUserDTO>(url);
             }
             catch (Exception ex)
             {

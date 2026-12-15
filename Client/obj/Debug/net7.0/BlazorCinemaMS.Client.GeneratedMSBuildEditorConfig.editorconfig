@@ -1,121 +1,132 @@
 is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
 build_property.TargetFramework = net7.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v7.0
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = 
 build_property.ProjectTypeGuids = 
 build_property.InvariantGlobalization = false
 build_property.PlatformNeutralAssembly = 
 build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = BlazorCinemaMS.Client
 build_property.RootNamespace = BlazorCinemaMS.Client
-build_property.ProjectDir = D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Client\
+build_property.ProjectDir = H:\Github projects\cinema management system\Cinema-Management-System\Client\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 7.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\Web development\Portfolio Projects\BlazorCinemaMS\BlazorCinemaMS\Client
+build_property.MSBuildProjectDirectory = H:\Github projects\cinema management system\Cinema-Management-System\Client
 build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 7.0
+build_property.EnableCodeStyleSeverity = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/App.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/Admin.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQWRtaW4ucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/Branches.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/Branches.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQnJhbmNoZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/CreateBranch.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/CreateBranch.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ3JlYXRlQnJhbmNoLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/CreateMovie.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/CreateMovie.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ3JlYXRlTW92aWUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/CreateSession.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/CreateSession.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQ3JlYXRlU2Vzc2lvbi5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/Movies.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/Movies.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cTW92aWVzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Counter.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/FetchData.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/FetchData.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRmV0Y2hEYXRhLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Login.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Login.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Register.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Register.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmVnaXN0ZXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/UserBookings.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/UserBookings.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxVc2VyQm9va2luZ3MucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/LoginLogoutButton.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/LoginLogoutButton.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXExvZ2luTG9nb3V0QnV0dG9uLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/Navbar.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/Navbar.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdmJhci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/SideMenu.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/SideMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFNpZGVNZW51LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/SurveyPrompt.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/SurveyPrompt.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFN1cnZleVByb21wdC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/_Imports.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/SessionDetails.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/Admin.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQWRtaW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-prpl15e1on
+
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/SessionDetails.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU2Vzc2lvbkRldGFpbHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-xibzy7a2y1
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/Admin/Sessions.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/Admin/Sessions.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cU2Vzc2lvbnMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-to5ijo5zc9
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/BookingPage.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/BookingPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxCb29raW5nUGFnZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-nga1z0sr99
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/BranchMovies.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/BranchMovies.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxCcmFuY2hNb3ZpZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-cnugcgbuoc
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/Checkout.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/Checkout.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxDaGVja291dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-0iqa9nvwjm
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/ConfirmationPage.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/ConfirmationPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxDb25maXJtYXRpb25QYWdlLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-qdo1qmcopd
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Pages/User/LandingPage.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Pages/User/LandingPage.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlclxMYW5kaW5nUGFnZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-qzou8v3ea3
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/MainLayout.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-prcmbxxmjs
 
-[D:/Web development/Portfolio Projects/BlazorCinemaMS/BlazorCinemaMS/Client/Shared/NavMenu.razor]
+[H:/Github projects/cinema management system/Cinema-Management-System/Client/Shared/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-m14s8e074y

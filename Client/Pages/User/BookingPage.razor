@@ -612,7 +612,7 @@
                     Seats = AddedSeats
                 };
 
-            stateContainer.ObjectTunnel.Add(data.GetHashCode(), data);
+            stateContainer.ObjectTunnel[data.GetHashCode()] = data;
 
             //  branchesService.FullBranch = branch;
             navManager.NavigateTo($"/Checkout/{data.GetHashCode()}");

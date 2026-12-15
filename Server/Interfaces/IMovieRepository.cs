@@ -19,6 +19,8 @@ namespace CinemaMS.Interfaces
 
         Task<Movie> GetMovieByTitleAsync(string title);
 
+        Task<bool> ExistsByMovieDbIdAsync(int movieDbId);
+
         Task<bool> DeleteByIdAsync(int movieId);
 
 

@@ -1,6 +1,8 @@
 ﻿using BlazorCinemaMS.Server.Helper.Utility;
 using BlazorCinemaMS.Shared.Authentication;
 using BlazorCinemaMS.Shared.DTOs;
+using CinemaMS.Data;
+using CinemaMS.Helper;
 using CinemaMS.Interfaces;
 using CinemaMS.Models;
 using Humanizer;
@@ -21,7 +23,7 @@ namespace BlazorCinemaMS.Server.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        public static AppUser user = new AppUser();
+        // public static AppUser user = new AppUser();
         private readonly IConfiguration _configuration;
         private readonly UserManager<AppUser> _userManager;
         private readonly IUtilityService _utility;
@@ -46,7 +48,7 @@ namespace BlazorCinemaMS.Server.Controllers
         //    return token;
         //}
 
-        public async Task<ActionResult<string>> CreateNewUser(UserJoinDTO dto)
+        private async Task<ActionResult<string>> CreateNewUser(UserJoinDTO dto)
         {
 
             AppUser user = new AppUser()
@@ -85,14 +87,15 @@ namespace BlazorCinemaMS.Server.Controllers
 
             try
             {
-                result2 = await _userManager.AddToRoleAsync(user, "Member");
+                result2 = await _userManager.AddToRoleAsync(user, UserRoles.User);
             }
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
             }
 
-            if (!result2.Succeeded) { 
+            if (!result2.Succeeded)
+            {
                 await _userManager.DeleteAsync(user);
                 return BadRequest(String.Join("\n", result2.Errors.Select(e => e.Description)));
             }
@@ -102,44 +105,50 @@ namespace BlazorCinemaMS.Server.Controllers
         }
 
 
-        
-        [HttpGet("user/{email}")]
-        [Authorize]
-        public async Task<AppUserDTO> GetUser(string email)
+
+        // Demo mode (DEMO_MODE=true): lets the login page show the quick-login buttons.
+        [HttpGet("demo")]
+        public bool IsDemoMode() => DemoAccounts.IsEnabled(_configuration);
+
+        // Demo mode: signs in as the demo customer ("user") or demo admin ("admin") without a password.
+        [HttpPost("demo/{role}")]
+        public async Task<ActionResult<UserAndTokenDTO>> DemoLogin(string role)
         {
-            AppUser user = await _userManager.FindByEmailAsync(email);
+            if (!DemoAccounts.IsEnabled(_configuration)) return NotFound();
 
-            AppUserDTO userDTO = _utility.GetAppUserDTOFromUser(user);
+            AppUser? user = await DemoAccounts.FindAsync(_userManager, role);
+            if (user is null) return NotFound();
 
-            return userDTO;
+            return Ok(new UserAndTokenDTO()
+            {
+                Token = await CreateToken(user),
+                User = _utility.GetAppUserDTOFromUser(user)
+            });
         }
 
+        [HttpGet("me")]
+        [Authorize(Policy = "SignedIn")]
+        public async Task<ActionResult<AppUserDTO>> GetCurrentUser()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (email is null) return Unauthorized();
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user is null) return NotFound();
+            return _utility.GetAppUserDTOFromUser(user);
+        }
 
         [HttpGet("userBookings")]
-        [Authorize]
-        public async Task<IEnumerable<BookingDTO>> GetBookingsByUser()
+        [Authorize(Policy = "SignedIn")]
+        public async Task<ActionResult<IEnumerable<BookingDTO>>> GetBookingsByUser()
         {
-            var result = _utility.GetAuthorizationToken(Request.Headers);
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (email is null) return Unauthorized();
 
-            Console.Write(result);
-
-            JwtSecurityToken secToken = _utility.TestJwtSecurityTokenHandler(result) as JwtSecurityToken;
-            
-
-            //Claim claim = secToken.Claims.First(claim => claim.Type == "emailaddress");
-        
-
-
-            string? email = _utility.GetEmailFromClaims(secToken.Claims);
-
-            AppUser user = await _userManager.FindByEmailAsync(email);
-
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user is null) return NotFound();
 
             IEnumerable<Booking> bookings = await _bookingRepo.GetBookingsByUser(user.Id);
-
-            return bookings.Select(b => _utility.GetBookingDTOFromBooking(b)).ToList();
-
-            
+            return Ok(bookings.Select(b => _utility.GetBookingDTOFromBooking(b)).ToList());
         }
 
 
@@ -147,23 +156,23 @@ namespace BlazorCinemaMS.Server.Controllers
 
 
         [HttpPost("join")]
-		public async Task<ActionResult<string>> Join(UserJoinDTO request)
-		{
+        public async Task<ActionResult<string>> Join(UserJoinDTO request)
+        {
             //AppUser user = await _userManager.FindByEmailAsync(request.Email);
 
             if (await _userManager.FindByEmailAsync(request.Email) != null) return BadRequest("User with the same email already exists!");
 
             if (await _userManager.FindByNameAsync(request.Username) != null) return BadRequest("Username already taken!");
-            
+
 
             return await CreateNewUser(request);
-		}
+        }
 
 
 
-		[HttpPost("login")]
-		public async Task<ActionResult<UserAndTokenDTO>> Login(UserLoginDTO request)
-		{
+        [HttpPost("login")]
+        public async Task<ActionResult<UserAndTokenDTO>> Login(UserLoginDTO request)
+        {
             AppUser user = await _userManager.FindByEmailAsync(request.Username);
 
             if (user == null)
@@ -175,14 +184,14 @@ namespace BlazorCinemaMS.Server.Controllers
                 });
             }
 
-            if(!await _userManager.CheckPasswordAsync(user, request.Password))
+            if (!await _userManager.CheckPasswordAsync(user, request.Password))
             {
                 return BadRequest(new UserAndTokenDTO()
                 {
                     Token = "Wrong Password!",
                     User = null
-                }) ;
-			}
+                });
+            }
 
             string token;
 
@@ -195,24 +204,33 @@ namespace BlazorCinemaMS.Server.Controllers
                 return BadRequest(ex.Message);
             }
 
-			return Ok(new UserAndTokenDTO()
+            return Ok(new UserAndTokenDTO()
             {
                 Token = token,
                 User = _utility.GetAppUserDTOFromUser(user)
             });
-		}
+        }
 
         public async Task<List<Claim>> GetUserClaims(AppUser user)
         {
-            List<string> userRoles = (List<string>)await _userManager.GetRolesAsync(user);
-            List<Claim> userClaims = userRoles.Select(u => new Claim(ClaimTypes.Role, u)).ToList();
+            var userClaims = (await _userManager.GetRolesAsync(user))
+                .Select(role => new Claim(ClaimTypes.Role, role))
+                .ToList();
 
-            userClaims.Add(new Claim(ClaimTypes.Email, user.Email));
-            userClaims.Add(new Claim(ClaimTypes.Name, user.UserName));
-            userClaims.Add(new Claim(ClaimTypes.MobilePhone, user.PhoneNumber));
-            userClaims.Add(new Claim(ClaimTypes.StreetAddress, user.Address));
+            AddClaimIfPresent(userClaims, ClaimTypes.Email, user.Email);
+            AddClaimIfPresent(userClaims, ClaimTypes.Name, user.UserName);
+            AddClaimIfPresent(userClaims, ClaimTypes.MobilePhone, user.PhoneNumber);
+            AddClaimIfPresent(userClaims, ClaimTypes.StreetAddress, user.Address);
 
             return userClaims;
+        }
+
+        private static void AddClaimIfPresent(ICollection<Claim> claims, string claimType, string? value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                claims.Add(new Claim(claimType, value));
+            }
         }
 
 
@@ -222,8 +240,8 @@ namespace BlazorCinemaMS.Server.Controllers
         private async Task<string> CreateToken(AppUser user)
         {
 
-            List<Claim> userClaims =  await GetUserClaims(user);
-            
+            List<Claim> userClaims = await GetUserClaims(user);
+
 
             //List<Claim> claims = new List<Claim>()
             //{
@@ -233,14 +251,14 @@ namespace BlazorCinemaMS.Server.Controllers
             //};
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
-               _configuration.GetSection("AppSettings:Token").Value! ));
+               _configuration.GetSection("AppSettings:Token").Value!));
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha512Signature);
 
             var token = new JwtSecurityToken(
-                claims:userClaims,
-                expires:DateTime.Now.AddDays(1),
-                signingCredentials:creds
+                claims: userClaims,
+                expires: DateTime.Now.AddDays(1),
+                signingCredentials: creds
                 );
 
             var jwt = new JwtSecurityTokenHandler().WriteToken(token);
@@ -249,7 +267,7 @@ namespace BlazorCinemaMS.Server.Controllers
         }
 
 
-	}
+    }
 
-	
+
 }

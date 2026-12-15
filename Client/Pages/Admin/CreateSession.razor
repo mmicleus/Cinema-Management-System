@@ -1,6 +1,7 @@
 ﻿@* @page "/Admin/CreateSession" *@
 
 @page "/Admin/CreateSession"
+@page "/Admin/EditSession/{SessionId:int}"
 @using Microsoft.AspNetCore.Authorization;
 @attribute [Authorize(Roles = "admin")]
 
@@ -8,6 +9,7 @@
 @inject IBranchesService branchesService
 @inject IMoviesService moviesService
 @inject ISessionsService sessionsService
+@inject NavigationManager NavManager
 
 
 <div class="white-background-container" style="background-color:#fff;min-height:100vh;">
@@ -47,6 +49,9 @@
 
 							<div class="col-12 col-lg-6 mb-5">
 
+
+								<h2 class="mb-2">@(EditMode ? "Edit Session" : "Add Session")</h2>
+								<p class="text-muted mb-4">Start between 11:00 and 22:30, at least 20 minutes before/after other sessions in the same venue.</p>
 
 								<EditForm Model="PartialSession" OnValidSubmit="AddSession">
 									<DataAnnotationsValidator />
@@ -132,7 +137,11 @@
 									</div>
 
 
-									<button type="submit" class="btn btn-primary mt-3">Add Session</button>
+									<button type="submit" class="btn btn-primary mt-3">@(EditMode ? "Save Changes" : "Add Session")</button>
+									@if (EditMode)
+									{
+										<a href="/Admin/Sessions" class="btn btn-secondary mt-3 ms-2">Cancel</a>
+									}
 
 								</EditForm>
 
@@ -251,7 +260,16 @@
 
 	public Message Message { get; set; } = new Message();
 
-	public bool EditMode { get; set; } = false;
+	// Set by the /Admin/EditSession/{SessionId} route; null when adding a new session.
+	[Parameter]
+	public int? SessionId { get; set; }
+
+	public bool EditMode => SessionId != null;
+
+	// Same rules as the server (ScheduleRules); the server has the final say.
+	private static readonly TimeSpan EarliestStart = new(11, 0, 0);
+	private static readonly TimeSpan LatestStart = new(22, 30, 0);
+	private static readonly TimeSpan MinGap = TimeSpan.FromMinutes(20);
 
 	public bool ShowSpinner { get; set; } = false;
 
@@ -269,7 +287,42 @@
 
 		
 		await moviesService.GetAllMovies();
+
+		if (EditMode)
+			await LoadSessionForEdit(SessionId!.Value);
+
 		ShowSpinner = false;
+	}
+
+	// Pre-fills the form with the session being edited.
+	private async Task LoadSessionForEdit(int sessionId)
+	{
+		SessionDTO? session = await sessionsService.GetFullSessionById(sessionId);
+		if (session == null)
+		{
+			ShowMessage(MessageCategory.Error, "Session not found", 4);
+			return;
+		}
+
+		BranchDTO? branch = branchesService.Branches?.FirstOrDefault(b => b.Venues != null && b.Venues.Any(v => v.Id == session.VenueId));
+		if (branch != null)
+		{
+			await UpdateBranch(branch.Id);
+			UpdateVenue(session.VenueId);
+		}
+
+		PartialSession.StartDate = session.StartTime.Date;
+		PartialSession.StartTime = session.StartTime.ToString("HH:mm");
+		if (session.Pricing != null)
+		{
+			PartialSession.Pricing = new PricingVM()
+			{
+				Economy = session.Pricing.Economy,
+				Standard = session.Pricing.Standard,
+				Premium = session.Pricing.Premium
+			};
+		}
+		MovieId = session.MovieId;
 	}
 
 
@@ -345,15 +398,10 @@
 
 	}
 
+	// True when the sessions overlap or are less than 20 minutes apart.
 	public bool IsOverlap(DateTime startDateS1,DateTime endDateS1,DateTime startDateS2,DateTime endDateS2)
 	{
-		if (startDateS1 < startDateS2 && startDateS2 < endDateS1) return true;
-
-		if (startDateS1 < endDateS2 && endDateS2 <= endDateS1) return true;
-
-		if (startDateS2 < startDateS1 && endDateS2 > endDateS1) return true;
-
-		return false;
+		return startDateS1 < endDateS2 + MinGap && startDateS2 < endDateS1 + MinGap;
 	}
 
 	public bool OverlapsWithOtherSessions(DateTime startDate,DateTime endDate)
@@ -362,6 +410,9 @@
 
 		foreach(var session in Venue.Sessions)
 		{
+			// When editing, the session doesn't conflict with its own old time.
+			if (EditMode && session.Id == SessionId) continue;
+
 			if (IsOverlap(startDate, endDate, session.StartTime, session.EndTime)) return true;
 		}
 
@@ -370,22 +421,29 @@
 	}
 
 
-	public bool ValidTimeInterval()
+	// Returns null when the time is valid, otherwise the message to show.
+	public string? ValidTimeInterval()
 	{
+		if (string.IsNullOrWhiteSpace(PartialSession.StartTime))
+			return "Start time not selected";
 
 		DateTime startDate = MergeDateAndTime(PartialSession.StartDate, PartialSession.StartTime);
 		DateTime endDate = ComputeMovieEndTime(startDate);
 
-		if (OverlapsWithOtherSessions(startDate, endDate))
+		if (startDate.TimeOfDay < EarliestStart || startDate.TimeOfDay > LatestStart)
 		{
-			return false;
+			return "Start time must be between 11:00 and 22:30";
 		}
 		else if(startDate >= endDate)
 		{
-			return false;
+			return "Invalid movie duration";
+		}
+		else if (OverlapsWithOtherSessions(startDate, endDate))
+		{
+			return "Sessions in the same venue can't overlap and need at least 20 minutes between them";
 		}
 
-		return true;
+		return null;
 
 	}
 
@@ -411,9 +469,9 @@
 
 			return false;
 		}
-		else if(!ValidTimeInterval())
+		else if(ValidTimeInterval() is string timeError)
 		{
-			ShowMessage(MessageCategory.Error, "Selected Time Overlaps with another session", 4);
+			ShowMessage(MessageCategory.Error, timeError, 4);
 			return false;
 
 		}
@@ -448,16 +506,31 @@
 		SessionVM = CreateSessionVM(startDate);
 
 
-		bool result = await sessionsService.AddSession(SessionVM);
+		if (EditMode)
+		{
+			var (ok, error) = await sessionsService.UpdateSession(SessionId!.Value, SessionVM);
 
-		if (result)
+			if (ok)
+			{
+				NavManager.NavigateTo("/Admin/Sessions");
+			}
+			else
+			{
+				ShowMessage(MessageCategory.Error, error ?? "Something went wrong", 4);
+			}
+			return;
+		}
+
+		var (added, addError) = await sessionsService.AddSession(SessionVM);
+
+		if (added)
 		{
 			ShowMessage(MessageCategory.Success, "Session Added Successfully",4);
 			ResetEverything();
 		}
 		else
 		{
-			ShowMessage(MessageCategory.Error, "Something went wrong", 4);
+			ShowMessage(MessageCategory.Error, addError ?? "Something went wrong", 4);
 		}
 	}
 

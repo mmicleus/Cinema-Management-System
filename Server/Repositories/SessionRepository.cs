@@ -185,6 +185,31 @@ namespace CinemaMS.Repositories
 
 
 
+		public async Task<List<(DateTime Start, DateTime End)>> GetVenueSessionTimesAsync(int venueId, int? excludeSessionId = null)
+		{
+			var times = await _context.Sessions
+				.Where(s => s.VenueId == venueId && (excludeSessionId == null || s.Id != excludeSessionId))
+				.Select(s => new { s.StartTime, s.EndTime })
+				.ToListAsync();
+
+			return times.Select(t => (t.StartTime, t.EndTime)).ToList();
+		}
+
+		public async Task<bool> HasBookingsAsync(int sessionId)
+		{
+			return await _context.Bookings.AnyAsync(b => b.SessionId == sessionId);
+		}
+
+		public async Task<int?> GetMovieDurationAsync(int movieId)
+		{
+			return await _context.Movies
+				.Where(m => m.Id == movieId)
+				.Select(m => (int?)m.Duration)
+				.FirstOrDefaultAsync();
+		}
+
+
+
 		public Venue? GetVenueById(int venueId)
         {
             return _context.Venues.FirstOrDefault(v => v.Id == venueId);

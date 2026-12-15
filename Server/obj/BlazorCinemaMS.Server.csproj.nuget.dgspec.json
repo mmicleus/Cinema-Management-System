@@ -1,34 +1,36 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Server\\BlazorCinemaMS.Server.csproj": {}
+    "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Server\\BlazorCinemaMS.Server.csproj": {}
   },
   "projects": {
-    "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\BlazorCinemaMS.Client.csproj": {
+    "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\BlazorCinemaMS.Client.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\BlazorCinemaMS.Client.csproj",
+        "projectUniqueName": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\BlazorCinemaMS.Client.csproj",
         "projectName": "BlazorCinemaMS.Client",
-        "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\BlazorCinemaMS.Client.csproj",
-        "packagesPath": "C:\\Users\\micle\\.nuget\\packages\\",
-        "outputPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\obj\\",
+        "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\BlazorCinemaMS.Client.csproj",
+        "packagesPath": "C:\\Users\\Marian\\.nuget\\packages\\",
+        "outputPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\micle\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Marian\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net7.0"
         ],
         "sources": {
-          "https://www.nuget.org/api/v2/": {}
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net7.0": {
+            "framework": "net7.0",
             "targetAlias": "net7.0",
             "projectReferences": {
-              "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj": {
-                "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj"
+              "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj": {
+                "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj"
               }
             }
           }
@@ -37,10 +39,17 @@
           "warnAsError": [
             "NU1605"
           ]
-        }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net7.0": {
+          "framework": "net7.0",
           "targetAlias": "net7.0",
           "dependencies": {
             "Blazored.LocalStorage": {
@@ -67,6 +76,24 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[7.0.13, )"
+            },
+            "Microsoft.NET.ILLink.Analyzers": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[7.0.100-1.23211.1, )",
+              "autoReferenced": true
+            },
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[7.0.100-1.23211.1, )",
+              "autoReferenced": true
+            },
+            "Microsoft.NET.Sdk.WebAssembly.Pack": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.16, )",
+              "autoReferenced": true
             }
           },
           "imports": [
@@ -82,8 +109,20 @@
           "warn": true,
           "downloadDependencies": [
             {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
               "name": "Microsoft.NETCore.App.Runtime.Mono.browser-wasm",
-              "version": "[7.0.14, 7.0.14]"
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
             }
           ],
           "frameworkReferences": {
@@ -91,7 +130,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\RuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {
@@ -100,34 +139,36 @@
         }
       }
     },
-    "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Server\\BlazorCinemaMS.Server.csproj": {
+    "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Server\\BlazorCinemaMS.Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Server\\BlazorCinemaMS.Server.csproj",
+        "projectUniqueName": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Server\\BlazorCinemaMS.Server.csproj",
         "projectName": "BlazorCinemaMS.Server",
-        "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Server\\BlazorCinemaMS.Server.csproj",
-        "packagesPath": "C:\\Users\\micle\\.nuget\\packages\\",
-        "outputPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Server\\obj\\",
+        "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Server\\BlazorCinemaMS.Server.csproj",
+        "packagesPath": "C:\\Users\\Marian\\.nuget\\packages\\",
+        "outputPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Server\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\micle\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Marian\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net7.0"
         ],
         "sources": {
-          "https://www.nuget.org/api/v2/": {}
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net7.0": {
+            "framework": "net7.0",
             "targetAlias": "net7.0",
             "projectReferences": {
-              "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\BlazorCinemaMS.Client.csproj": {
-                "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Client\\BlazorCinemaMS.Client.csproj"
+              "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\BlazorCinemaMS.Client.csproj": {
+                "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Client\\BlazorCinemaMS.Client.csproj"
               },
-              "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj": {
-                "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj"
+              "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj": {
+                "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj"
               }
             }
           }
@@ -136,10 +177,17 @@
           "warnAsError": [
             "NU1605"
           ]
-        }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net7.0": {
+          "framework": "net7.0",
           "targetAlias": "net7.0",
           "dependencies": {
             "BCrypt.Net-Next": {
@@ -212,6 +260,24 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -220,31 +286,33 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj": {
+    "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj",
+        "projectUniqueName": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj",
         "projectName": "BlazorCinemaMS.Shared",
-        "projectPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\BlazorCinemaMS.Shared.csproj",
-        "packagesPath": "C:\\Users\\micle\\.nuget\\packages\\",
-        "outputPath": "D:\\Web development\\Portfolio Projects\\BlazorCinemaMS\\BlazorCinemaMS\\Shared\\obj\\",
+        "projectPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\BlazorCinemaMS.Shared.csproj",
+        "packagesPath": "C:\\Users\\Marian\\.nuget\\packages\\",
+        "outputPath": "H:\\Github projects\\cinema management system\\Cinema-Management-System\\Shared\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\micle\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Marian\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net7.0"
         ],
         "sources": {
-          "https://www.nuget.org/api/v2/": {}
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net7.0": {
+            "framework": "net7.0",
             "targetAlias": "net7.0",
             "projectReferences": {}
           }
@@ -253,10 +321,17 @@
           "warnAsError": [
             "NU1605"
           ]
-        }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net7.0": {
+          "framework": "net7.0",
           "targetAlias": "net7.0",
           "dependencies": {
             "Mapster": {
@@ -279,12 +354,26 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[7.0.20, 7.0.20]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.404\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.405\\RuntimeIdentifierGraph.json"
         }
       }
     }

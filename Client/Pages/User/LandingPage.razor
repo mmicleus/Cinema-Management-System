@@ -399,8 +399,8 @@
 						{
 							<div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
 
-								<div class="d-flex flex-column justify-content-center active-movie-container" @onclick="@(()=>{LoadBranchMoviesPage(null,Branch1.Id,null,item.movie.Id);})">
-									<img class="w-100 mb-3" style="height:auto;" src="@item.movie.PosterPath">
+								<div class="d-flex flex-column justify-content-start active-movie-container" @onclick="@(()=>{LoadBranchMoviesPage(null,Branch1.Id,null,item.movie.Id);})">
+									<img class="w-100 mb-3 movie-thumbnail" src="@item.movie.PosterPath" alt="@item.movie.Title">
 									<span class="text-center text-light movie-title">@item.movie.Title</span>
 								</div>
 
@@ -499,7 +499,7 @@
 
 
 		//ShowQuickbookAfterSeconds(4);
-		DaysOfWeek = GetNext20Days();
+		DaysOfWeek = GetNext7Days();
 
 
 		IsLoading = true;
@@ -566,13 +566,13 @@
 		SelectedSession = null;
 	}
 
-	public List<DateTime> GetNext20Days()
+	public List<DateTime> GetNext7Days()
 	{
 		List<DateTime> days = new List<DateTime>();
 		DateTime today = DateTime.Now;
 		days.Add(today);
 
-		for(int i = 0;i < 19;i++)
+		for(int i = 0;i < 6;i++)
 		{
 			DateTime day = today.AddDays(i + 1);
 			days.Add(day);
@@ -714,7 +714,7 @@
 				// BranchId = SelectedBranch.Id,
 				// MovieId = SelectedMovie != null ? SelectedMovie.Id : null
 			};
-		stateContainer.ObjectTunnel.Add(data.GetHashCode(),data);
+		stateContainer.ObjectTunnel[data.GetHashCode()] = data;
 
 		branchesService.FullBranch = branch;
 		navManager.NavigateTo($"/branchMovies/{data.GetHashCode()}");

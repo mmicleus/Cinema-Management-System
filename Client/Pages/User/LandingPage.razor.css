@@ -17,6 +17,13 @@
 }
 
 
+/* Same 2:3 poster frame for every movie; images with other proportions are cropped to fill it. */
+.movie-thumbnail {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: #222;
+}
+
 .book-btn:hover {
     background-color: #bf9004;
     border-color: #bf9004;

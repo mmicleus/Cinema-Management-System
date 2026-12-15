@@ -14,7 +14,7 @@ namespace BlazorCinemaMS.Shared.Authentication
         public string Username { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Password Required")]
-        [RegularExpression(@"^.{9,30}$",ErrorMessage ="Password must contain between 9 and 30 characters")]
+        [RegularExpression(@"^.{9,128}$",ErrorMessage ="Password must contain between 9 and 128 characters")]
         public string Password { get; set; } = string.Empty;
     }
 }

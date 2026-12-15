@@ -1,0 +1,84 @@
+.admin-heading[b-prpl15e1on] {
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.25rem;
+}
+
+.admin-subheading[b-prpl15e1on] {
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Large tile menu: 3 per row on desktop, 2 on tablets, 1 on phones. */
+.admin-menu[b-prpl15e1on] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+@media screen and (max-width: 992px) {
+    .admin-menu[b-prpl15e1on] {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .admin-menu[b-prpl15e1on] {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-tile[b-prpl15e1on] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: 1.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: #212529;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+    .admin-tile:hover[b-prpl15e1on],
+    .admin-tile:focus-visible[b-prpl15e1on] {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        border-color: #ffc107;
+        color: #212529;
+    }
+
+.admin-tile-icon[b-prpl15e1on] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background-color: #333;
+    color: #ffc107;
+    margin-bottom: 0.5rem;
+}
+
+    .admin-tile-icon[b-prpl15e1on]  svg {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+.admin-tile-add .admin-tile-icon[b-prpl15e1on] {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.admin-tile-title[b-prpl15e1on] {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.admin-tile-text[b-prpl15e1on] {
+    color: #6c757d;
+    font-size: 0.95rem;
+}

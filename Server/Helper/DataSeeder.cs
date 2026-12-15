@@ -288,43 +288,7 @@ namespace CinemaMS.Helper
                 };
 
 
-        private static List<Session> Sessions = new List<Session>()
-            {
-                new Session()
-                {
-                    StartTime = new DateTime(2023,7,12,7,0,0),
-                    EndTime = new DateTime(2023,7,12,8,0,0),
-                    Venue = Venues1[0],
-                    Movie = Movies[0],
-                    Pricing = new Pricing()
-                    {
-                        Economy = 4,
-                        Standard = 7,
-                        Premium = 10
-                    },
-                    Bookings = new List<Booking>()
-                    {
-                        BookingsB1[0]
-                    }
-                },
-                new Session()
-                {
-                    StartTime = new DateTime(2023,7,12,7,0,0),
-                    EndTime = new DateTime(2023,7,12,8,0,0),
-                    Venue = Venues1[1],
-                    Movie = Movies[1],
-                    Pricing = new Pricing()
-                    {
-                        Economy = 4,
-                        Standard = 7,
-                        Premium = 10
-                    },
-                    Bookings = new List<Booking>()
-                    {
-                        BookingsB1[1]
-                    }
-                }
-            };
+        // Sessions are not seeded: the schedule generator (Helper/Schedule) builds the timetable.
 
 
 
@@ -558,19 +522,31 @@ namespace CinemaMS.Helper
             if (!_context.Branches.Any())
             {
                 var branches = GetBranches();
+                var branchVenues = branches
+                    .SelectMany(branch => branch.Venues.Select(venue => (Branch: branch, Venue: venue)))
+                    .ToList();
+
+                foreach (var branch in branches)
+                {
+                    branch.Venues = new List<Venue>();
+                }
+
                 _context.Branches.AddRange(branches);
                 _context.SaveChanges();
-            }
 
+                foreach (var (branch, venue) in branchVenues)
+                {
+                    venue.Branch = branch;
+                    venue.BranchId = branch.Id;
+                }
 
-
-
-            if (!_context.Sessions.Any())
-            {
-                var sessions = Sessions;
-                _context.Sessions.AddRange(sessions);
+                _context.Venues.AddRange(branchVenues.Select(item => item.Venue));
                 _context.SaveChanges();
             }
+
+
+
+
         }
 
 

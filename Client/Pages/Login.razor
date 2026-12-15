@@ -57,13 +57,13 @@
 
 		<div class="mb-3">
 			@* <label for="password" class="form-label">Password</label> *@
-			<InputText type="password" id="password" @bind-Value="user.Password" class="form-control mb-2" maxlength="30" placeholder="Password"></InputText>
+			<InputText type="password" id="password" @bind-Value="user.Password" class="form-control mb-2" maxlength="128" placeholder="Password"></InputText>
             <ValidationMessage For="@(() => user.Password)" />
 		</div>
 
         <br>
 
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary" disabled="@IsBusy">
             @if (!ShowSpinner)
             {
                 <span>Submit</span>
@@ -77,6 +77,41 @@
         </button>
 
     </EditForm>
+
+    @if (DemoEnabled)
+    {
+        <hr/>
+
+        <p class="text-center mb-3">Just looking around? Try the demo:</p>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-2">
+            <button type="button" class="btn btn-outline-light" style="width:100%;max-width:300px;"
+                    disabled="@IsBusy" @onclick="@(() => QuickLogin(DemoRoleUser))">
+                @if (QuickLoginRole == DemoRoleUser)
+                {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span class="visually-hidden">Loading...</span>
+                }
+                else
+                {
+                    <b>Quick user login</b>
+                }
+            </button>
+
+            <button type="button" class="btn btn-outline-warning" style="width:100%;max-width:300px;"
+                    disabled="@IsBusy" @onclick="@(() => QuickLogin(DemoRoleAdmin))">
+                @if (QuickLoginRole == DemoRoleAdmin)
+                {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span class="visually-hidden">Loading...</span>
+                }
+                else
+                {
+                    <b>Quick admin login</b>
+                }
+            </button>
+        </div>
+    }
 
     <hr/>
 
@@ -101,9 +136,23 @@
 
     public bool ShowSpinner = false;
 
+    // Demo mode: the server reports whether DEMO_MODE=true; only then are the quick-login buttons shown.
+    private const string DemoRoleUser = "user";
+    private const string DemoRoleAdmin = "admin";
+    private bool DemoEnabled;
+    private string? QuickLoginRole;
+    private bool IsBusy => ShowSpinner || QuickLoginRole != null;
+
     protected override async Task OnInitializedAsync()
     {
-        Console.WriteLine(NavManager.Uri.EndsWith("login"));
+        try
+        {
+            DemoEnabled = await Http.GetFromJsonAsync<bool>("api/Auth/demo");
+        }
+        catch (Exception)
+        {
+            DemoEnabled = false;
+        }
     }
 
     protected override async Task OnParametersSetAsync()
@@ -140,46 +189,12 @@
 
         if (result.IsSuccessStatusCode)
         {
-            // var token = await result.Content.ReadAsStringAsync();
-
             UserAndTokenDTO userAndToken = await result.Content.ReadAsAsync<UserAndTokenDTO>();
 
-     
-            string token = userAndToken.Token;
-            this._userService.SetUser(userAndToken.User);
-
-
-            await LocalStorage.SetItemAsync("token", token);
-            await LocalStorage.SetItemAsync("user", userAndToken.User);
-            await AuthStateProvider.GetAuthenticationStateAsync();
-
-            AuthenticationState state = await AuthStateProvider.GetAuthenticationStateAsync();
-
-            if (state.User.Identity.IsAuthenticated)
-            {
-
-
-                if (IsAdmin(state.User))
-                {
-                    NavManager.NavigateTo("/Admin");
-                }
-                else
-                {
-                    if(srcUrl != null)
-                    {
-                        NavManager.NavigateTo(srcUrl);
-                    }
-                    else
-                    {
-                        NavManager.NavigateTo("/");
-                    }
-                    
-                }
-            }
-            else
+            if (!await CompleteLoginAsync(userAndToken))
             {
                 ShowSpinner = false;
-            }   
+            }
         }
         else
         {
@@ -188,6 +203,66 @@
             ShowMessage(MessageCategory.Error, message, 4);
         }
 
+    }
+
+    // Demo mode: signs in as the demo customer or demo admin without a password.
+    async Task QuickLogin(string role)
+    {
+        QuickLoginRole = role;
+
+        try
+        {
+            var result = await Http.PostAsync($"api/Auth/demo/{role}", null);
+
+            if (result.IsSuccessStatusCode)
+            {
+                UserAndTokenDTO userAndToken = await result.Content.ReadAsAsync<UserAndTokenDTO>();
+
+                if (await CompleteLoginAsync(userAndToken))
+                {
+                    return;
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // Falls through to the error message below.
+        }
+
+        QuickLoginRole = null;
+        ShowMessage(MessageCategory.Error, "Demo login is not available.", 4);
+    }
+
+    // Shared by the login form and the quick logins: stores the token and user, then redirects.
+    // Returns false if the token didn't produce a signed-in user.
+    async Task<bool> CompleteLoginAsync(UserAndTokenDTO userAndToken)
+    {
+        this._userService.SetUser(userAndToken.User);
+
+        await LocalStorage.SetItemAsync("token", userAndToken.Token);
+        await LocalStorage.SetItemAsync("user", userAndToken.User);
+
+        AuthenticationState state = await AuthStateProvider.GetAuthenticationStateAsync();
+
+        if (state.User.Identity?.IsAuthenticated != true)
+        {
+            return false;
+        }
+
+        if (IsAdmin(state.User))
+        {
+            NavManager.NavigateTo("/Admin");
+        }
+        else if (srcUrl != null)
+        {
+            NavManager.NavigateTo(srcUrl);
+        }
+        else
+        {
+            NavManager.NavigateTo("/");
+        }
+
+        return true;
     }
 
 

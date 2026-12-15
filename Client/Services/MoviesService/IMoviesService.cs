@@ -33,7 +33,7 @@ namespace BlazorCinemaMS.Client.Services.MoviesService
 
 
 
-        Task<bool> AddMovie(int movieId);
+        Task<(bool Success, string? ErrorMessage)> AddMovie(int movieId);
 
 
     }

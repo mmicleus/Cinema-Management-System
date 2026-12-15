@@ -266,6 +266,11 @@ namespace CinemaMS.Repositories
 
 
 
+        public async Task<List<int>> GetVenueIdsAsync(int branchId)
+        {
+            return await _context.Venues.Where(v => v.BranchId == branchId).Select(v => v.Id).ToListAsync();
+        }
+
         public async Task<bool> SaveAsync()
         {
             var saved = await _context.SaveChangesAsync();

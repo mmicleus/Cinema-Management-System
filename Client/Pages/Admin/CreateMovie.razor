@@ -73,7 +73,7 @@
 												@foreach (var movie in moviesService.TrendingMovies.results)
 												{
 													<div class="col-12 col-md-6 mb-4">
-														<div class="card movie-card w-100 h-100 " style="cursor:pointer;background-color:lightgray; box-shadow:rgba(0, 0, 0, 0.35) 0px 5px 15px;" @onclick="(() => {AddMovie(movie);})">
+														<div class="card movie-card w-100 h-100 " style="cursor:pointer;background-color:lightgray; box-shadow:rgba(0, 0, 0, 0.35) 0px 5px 15px;" @onclick="() => AddMovie(movie)">
 															<img src=@movie.backdrop_path class="card-img-top" alt="...">
 															<div class="card-body">
 																<h4 class="card-title fw-bold">@movie.title</h4>
@@ -130,7 +130,7 @@
 												@foreach (var movie in moviesService.MovieSuggestions.results)
 												{
 										<div class="col-12 col-md-6 mb-4">
-														<div class="card movie-card w-100 h-100" style="cursor:pointer; background-color:lightgray; box-shadow:rgba(0, 0, 0, 0.35) 0px 5px 15px;" @onclick="(() => {AddMovie(movie);})">
+											<div class="card movie-card w-100 h-100" style="cursor:pointer; background-color:lightgray; box-shadow:rgba(0, 0, 0, 0.35) 0px 5px 15px;" @onclick="() => AddMovie(movie)">
 															<img src=@movie.backdrop_path class="card-img-top" alt="...">
 															<div class="card-body">
 																<h4 class="card-title fw-bold">@movie.title</h4>
@@ -163,25 +163,20 @@
 	public bool LoadingTrending { get; set; } = false;
 
 
-	public async void AddMovie(ApiMovieDTO movie)
+	public async Task AddMovie(ApiMovieDTO movie)
 	{
-		bool success = await moviesService.AddMovie(movie.id);
+		var result = await moviesService.AddMovie(movie.id);
 
-		if (!success)
+		if (!result.Success)
 		{
-			//await JSRuntime.Current.InvokeAsync<string>("SayHelloJS", "Peter");
-		
-			ShowMessage(MessageCategory.Error, $"Failed to add <b>{movie.title}</b> to database",4);
+			await ShowMessage(
+				MessageCategory.Error,
+				result.ErrorMessage ?? $"Failed to add <b>{movie.title}</b> to the database.",
+				4);
 		}
 		else
 		{
-			ShowMessage(MessageCategory.Success, $"<b>{movie.title}</b> added To Database Successfully" , 4);
-
-			//Message = $"{movie.title} Added To Database Successfully";
-			//StateHasChanged();
-			//await Task.Delay(4000);
-			//Message = String.Empty;
-		//	StateHasChanged();
+			await ShowMessage(MessageCategory.Success, $"<b>{movie.title}</b> added to the database successfully.", 4);
 		}
 	}
 

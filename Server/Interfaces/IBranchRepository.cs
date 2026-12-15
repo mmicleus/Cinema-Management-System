@@ -35,5 +35,7 @@ namespace CinemaMS.Interfaces
         Task<Venue> GetVenueByIdWithBranch(int venueId);
 
         Task<bool> SaveAsync();
+
+        Task<List<int>> GetVenueIdsAsync(int branchId);
     }
 }

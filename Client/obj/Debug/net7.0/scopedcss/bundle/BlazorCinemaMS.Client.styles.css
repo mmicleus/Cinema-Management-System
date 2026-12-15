@@ -1,3 +1,88 @@
+/* /Pages/Admin/Admin.razor.rz.scp.css */
+.admin-heading[b-prpl15e1on] {
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 0.25rem;
+}
+
+.admin-subheading[b-prpl15e1on] {
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Large tile menu: 3 per row on desktop, 2 on tablets, 1 on phones. */
+.admin-menu[b-prpl15e1on] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+@media screen and (max-width: 992px) {
+    .admin-menu[b-prpl15e1on] {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .admin-menu[b-prpl15e1on] {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-tile[b-prpl15e1on] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: 1.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: #212529;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+    .admin-tile:hover[b-prpl15e1on],
+    .admin-tile:focus-visible[b-prpl15e1on] {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        border-color: #ffc107;
+        color: #212529;
+    }
+
+.admin-tile-icon[b-prpl15e1on] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background-color: #333;
+    color: #ffc107;
+    margin-bottom: 0.5rem;
+}
+
+    .admin-tile-icon[b-prpl15e1on]  svg {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+.admin-tile-add .admin-tile-icon[b-prpl15e1on] {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.admin-tile-title[b-prpl15e1on] {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.admin-tile-text[b-prpl15e1on] {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
 /* /Pages/Admin/SessionDetails.razor.rz.scp.css */
 @media screen and (max-width:768px) {
 
@@ -257,6 +342,13 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
 
 .movie-poster[b-cnugcgbuoc] {
     margin-right: 3.5rem;
+    flex-shrink: 0;
+}
+
+/* Take the rest of the row next to the poster, so session cards line up side by side. */
+.movie-information[b-cnugcgbuoc] {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
     .movie-poster > img[b-cnugcgbuoc] {
@@ -308,9 +400,18 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
     margin-bottom: 1.2rem;
 }
 
+/* As many equal-width session cards per row as fit (min 8.5rem each); they only stack on narrow screens. */
+.sessions-grid[b-cnugcgbuoc] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
 .session-card[b-cnugcgbuoc] {
     box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-    width:fit-content;
+    width: 100%;
+    height: 100%;
     background-color: #333333;
     border-color: lightgray;
     cursor: pointer !important;
@@ -324,11 +425,13 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
 
     .session-card .start-time[b-cnugcgbuoc] {
         color: #fff;
+        white-space: nowrap;
     }
 
 
     .session-card .end-time[b-cnugcgbuoc] {
         color: lightgray;
+        white-space: nowrap;
     }
 
     .session-card .venue-name[b-cnugcgbuoc] {
@@ -476,6 +579,13 @@ table[b-nga1z0sr99]::-webkit-scrollbar-thumb {
     }
 }
 
+
+/* Same 2:3 poster frame for every movie; images with other proportions are cropped to fill it. */
+.movie-thumbnail[b-qzou8v3ea3] {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: #222;
+}
 
 .book-btn:hover[b-qzou8v3ea3] {
     background-color: #bf9004;

@@ -32,26 +32,33 @@ namespace BlazorCinemaMS.Client.Services.MoviesService
             _http = http;
         }
 
-        public async Task<bool> AddMovie(int movieId)
+        public async Task<(bool Success, string? ErrorMessage)> AddMovie(int movieId)
         {
-
 			string url = "api/Admin/movies";
-            bool result;
-
 
             try
             {
                 var response = await _http.PostAsJsonAsync(url, movieId);
+                if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+                {
+                    return (false, "Movie already added to the database.");
+                }
 
-                result = await response.Content.ReadAsAsync<bool>();
+                if (!response.IsSuccessStatusCode)
+                {
+                    return (false, "Failed to add the movie to the database.");
+                }
+
+                var result = await response.Content.ReadAsAsync<bool>();
+                return result
+                    ? (true, null)
+                    : (false, "Failed to add the movie to the database.");
             }
             catch (Exception ex)
             {
-                result = false;
+                Console.WriteLine(ex.Message);
+                return (false, "Could not add the movie. Please try again.");
             }
-
-
-            return result;
         }
 
         public MovieDTO? GetLocalMovieById(int movieId) {

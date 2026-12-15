@@ -194,11 +194,6 @@ namespace BlazorCinemaMS.Server.Helper.Utility
                 Email = customer.Email,
                 Phone = customer.Phone,
                 Address = customer.Address,
-                NameOnCard = customer.NameOnCard,
-                CardNumber = customer.CardNumber,
-                ExpMonth = customer.ExpMonth,
-                ExpYear = customer.ExpYear,
-                CVV = customer.CVV,
             };
         }
 
@@ -384,6 +379,7 @@ namespace BlazorCinemaMS.Server.Helper.Utility
                 Title = movieDTO.original_title,
                 Overview = movieDTO.overview,
                 Duration = GetRandomDurationInMinutes(60, 150),
+                MovieDbId = movieDTO.id,
                 BackdropPath = movieDTO.backdrop_path,
                 PosterPath = movieDTO.poster_path,
                 ReleaseDate = DateTime.TryParse(movieDTO.release_date, out DateTime result) == true ? result : null,

@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\BlazorCinemaMS.Client.props" />
-</Project>
