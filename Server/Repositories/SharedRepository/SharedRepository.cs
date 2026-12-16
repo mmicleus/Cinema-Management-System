@@ -14,58 +14,20 @@ namespace BlazorCinemaMS.Server.Repositories.SharedRepository
 			_context = context;
 		}
 
-		public async Task<IEnumerable<Venue>> GetVenuesByBranch(int branchId)
+		// Branches with their venues, each venue's sessions (with the movie) and seats.
+		// One query per level (split queries are the default in Program.cs), instead of
+		// one query per venue and one per session's movie.
+		// Synchronous on purpose: SqlClient reads large text values (the branch's base64 ImageUrl)
+		// very slowly with async reads (~0.5 s here vs ~30 ms sync).
+		public Task<IEnumerable<Branch>> GetAllCompleteBranches()
 		{
-			return await _context.Venues.Where(v => v.BranchId == branchId).ToListAsync();
-		}
+			IEnumerable<Branch> branches = _context.Branches
+				.Include(b => b.Coords)
+				.Include(b => b.Venues).ThenInclude(v => v.Sessions.OrderBy(s => s.StartTime)).ThenInclude(s => s.Movie)
+				.Include(b => b.Venues).ThenInclude(v => v.Seats)
+				.ToList();
 
-		public async Task<IEnumerable<Seat>> GetSeatsByVenue(int venueId)
-		{
-			return await _context.Seats.Where(s => s.VenueId == venueId).ToListAsync();
-		}
-
-		public async Task<Movie> GetMovieById(int movieId)
-		{
-			return await _context.Movies.FirstOrDefaultAsync(m => m.Id == movieId);
-		}
-
-		public async Task<IEnumerable<Session>> GetSessionsByVenue(int venueId)
-		{
-			return await _context.Sessions.Where(s => s.VenueId == venueId).ToListAsync();
-		}
-
-
-		public async Task GetCompleteBranch(Branch branch)
-		{
-			branch.Venues = await GetVenuesByBranch(branch.Id);
-			
-			foreach(Venue v in branch.Venues)
-			{
-				v.Sessions = await GetSessionsByVenue(v.Id);
-
-				foreach(Session session in v.Sessions)
-				{
-					session.Movie = await GetMovieById(session.MovieId);	
-				}
-
-				v.Seats = await GetSeatsByVenue(v.Id);
-				
-			}
-
-			//return branch;
-		}
-
-
-		public async Task<IEnumerable<Branch>> GetAllCompleteBranches()
-		{
-			IEnumerable<Branch> branches = await _context.Branches.Include(b => b.Coords).ToListAsync();
-
-			foreach(Branch b in branches)
-			{
-				await GetCompleteBranch(b);	
-			}
-
-			return branches;
+			return Task.FromResult(branches);
 		}
 
 	
