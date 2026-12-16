@@ -20,6 +20,7 @@ namespace CinemaMS.Helper.Schedule
             _days = configuration.GetValue("Schedule:Days", ScheduleGenerator.DefaultDays);
         }
 
+
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             await RunOnceAsync("startup", stoppingToken);

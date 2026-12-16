@@ -1,0 +1,19 @@
+# Build output and tooling
+**/bin/
+**/obj/
+.git/
+.github/
+.vs/
+.vscode/
+.config/
+**/*.user
+
+# Local data and development-only settings: never bake these into the image.
+# appsettings.Development.json holds a development JWT key and points at SQLite.
+Server/App_Data/
+Server/appsettings.Development.json
+**/secrets.json
+
+# Old Azure publish setup (not used by the container)
+Server/Properties/PublishProfiles/
+Server/Properties/serviceDependencies*.json

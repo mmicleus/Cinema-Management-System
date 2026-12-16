@@ -13,6 +13,7 @@ using CinemaMS.Repositories;
 using Mapster;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
@@ -76,11 +77,16 @@ if (string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase
     Directory.CreateDirectory(databaseDirectory);
     var databasePath = Path.Combine(databaseDirectory, "cinema-management.db");
 
-    builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite($"Data Source={databasePath}"));
+    builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite($"Data Source={databasePath}",
+        o => o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 }
 else if (string.Equals(databaseProvider, "SqlServer", StringComparison.OrdinalIgnoreCase))
 {
-    builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+    // Split queries: a query that Includes collections (e.g. Branch -> Venues -> Seats) runs as one
+    // SELECT per level instead of one big JOIN, so each branch row (with its large ImageUrl) is read
+    // once rather than repeated for every seat.
+    builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString,
+        o => o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 }
 else
 {
@@ -164,11 +170,24 @@ ConfigureMapster();
 
 var app = builder.Build();
 
-if (string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase))
+using (var scope = app.Services.CreateScope())
 {
-    using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    dbContext.Database.EnsureCreated();
+    if (string.Equals(databaseProvider, "Sqlite", StringComparison.OrdinalIgnoreCase))
+    {
+        dbContext.Database.EnsureCreated();
+    }
+    else
+    {
+        // SQL Server: create or update the schema from the EF migrations, so a fresh database works on first start.
+        dbContext.Database.Migrate();
+    }
+
+    // An empty database (first deployment) gets the built-in movies, branches and venues.
+    if (!dbContext.Movies.Any())
+    {
+        SeedData(app);
+    }
 }
 
 using (var scope = app.Services.CreateScope())
@@ -290,6 +309,18 @@ void SeedData(IHost app)
 }
 
 // Configure the HTTP request pipeline.
+
+// Hosts (Azure Container Apps, Render, a reverse proxy...) end HTTPS before the container: trust their
+// X-Forwarded-Proto/For headers so the app knows the original request was HTTPS. Must run first.
+var forwardedHeaders = new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+};
+// The proxy's address isn't known in advance, so accept the headers from any proxy in front of the container.
+forwardedHeaders.KnownNetworks.Clear();
+forwardedHeaders.KnownProxies.Clear();
+app.UseForwardedHeaders(forwardedHeaders);
+
 if (app.Environment.IsDevelopment())
 {
     app.UseWebAssemblyDebugging();

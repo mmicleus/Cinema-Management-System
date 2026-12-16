@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorCinemaMS.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+02be48e86dc759d3269abce05655685527709b69")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+077ef276da5939ef5808f97c92dc2ad28de75f20")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorCinemaMS.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorCinemaMS.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

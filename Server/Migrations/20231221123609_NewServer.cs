@@ -396,7 +396,8 @@ namespace BlazorCinemaMS.Server.Migrations
                         column: x => x.SeatsId,
                         principalTable: "Seats",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        // Was Cascade, which SQL Server rejects (two cascade paths from Venues); see AppDbContext.
+                        onDelete: ReferentialAction.NoAction);
                 });
 
             migrationBuilder.CreateTable(

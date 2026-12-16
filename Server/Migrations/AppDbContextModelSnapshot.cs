@@ -582,7 +582,7 @@ namespace BlazorCinemaMS.Server.Migrations
                     b.HasOne("CinemaMS.Models.Seat", null)
                         .WithMany()
                         .HasForeignKey("SeatsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
                 });
 
