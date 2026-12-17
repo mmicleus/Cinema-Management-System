@@ -9,6 +9,7 @@
 @inject AuthenticationStateProvider stateProvider
 @inject IUserService _userService
 @inject ILocalStorageService LocalStorage
+@inject IJSRuntime JS
 
 <!-- Button trigger modal -->
 @* <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
@@ -526,6 +527,20 @@
 
 		ShowQuickBook = true;
 		StateHasChanged();
+	}
+
+
+	private bool carouselStarted = false;
+
+	// Start the slideshow once the movie slides are on screen (Bootstrap can't auto-start
+	// slides that Blazor adds after the page has loaded).
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (!carouselStarted && ActiveMovies != null && ActiveMovies.Count > 0)
+		{
+			carouselStarted = true;
+			await JS.InvokeVoidAsync("cinemaCarousel.start", "carouselExample");
+		}
 	}
 
 

@@ -1,7 +1,7 @@
 {
   "entryAssembly": "BlazorCinemaMS.Client",
   "resources": {
-    "hash": "sha256-BdIJI0vRLuj+Yy6jyCc8B4pVjV2MyAZL7DuREOC99ko=",
+    "hash": "sha256-9T+GCDtgoCYlhEmKtr9Ernf3zkUrv2+8aZfhDG0xYjw=",
     "runtime": {
       "dotnet.js": "sha256-eaJTmow4t8eE7FZMZR5Ja41JMOefGCbIYDTdpclGsac=",
       "dotnet.timezones.blat": "sha256-gbATD5HDsHYtW8vdPYh9iSBY4O5CjvMeCSF5xXWF1xo=",
@@ -211,12 +211,12 @@
       "mscorlib.dll": "sha256-HYyp9hO+GKFyupcEiY1PxtBBXbHzefsO3Q8RiQTaNCA=",
       "netstandard.dll": "sha256-N5CcC3sLzGBesbmeJAp5bwxABN9u7SwkIO5qfFjzoik=",
       "System.Private.CoreLib.dll": "sha256-bJS1DJmhjP7PvegYG+Z8O9EDtRY78HKinA3LUMVLlSQ=",
-      "BlazorCinemaMS.Shared.dll": "sha256-xFiv2ypStknFlBoukdpd/W4wpeJpWuzR3dsSIDU9o1o=",
-      "BlazorCinemaMS.Client.dll": "sha256-3r4Cz3W3txGyJMsjyIOXgZK5ve+MQ1JDmgCY5IUprAI="
+      "BlazorCinemaMS.Shared.dll": "sha256-AZMAtG6LpLUuvoCOTTqcxM+Cx9TUVxML25LdFsd2OWk=",
+      "BlazorCinemaMS.Client.dll": "sha256-NsM2OWlop+l5M0vBycF2yciOZ20gnuLHFnb0DRCD6rA="
     },
     "pdb": {
-      "BlazorCinemaMS.Shared.pdb": "sha256-mSW28hofQZ6ijfqicnp+B1MlQWiwN2U9f/Ne4+GM660=",
-      "BlazorCinemaMS.Client.pdb": "sha256-ORo44TYt209QqE2vU7fITf3LDUuwX4L4vGgufPWCJKE="
+      "BlazorCinemaMS.Shared.pdb": "sha256-xdAscEf8cptzIH3IMIk6n5HpSXo2+kh0XS0TlHiLLh4=",
+      "BlazorCinemaMS.Client.pdb": "sha256-Du5DWt7SP8DUQI1WVxgsOctv++cwdAfUw6ucHEt7/lo="
     },
     "runtimeAssets": {
       "dotnet.wasm": {

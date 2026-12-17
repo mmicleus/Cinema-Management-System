@@ -116,7 +116,7 @@
 
                             </div>
 
-                            @if (userService.GetUser().Phone != null)
+                            @if (!string.IsNullOrWhiteSpace(userService.GetUser().Phone))
                             {
                                 <div class="mb-3">
                                     <label for="phone" class="form-label">Phone</label>
@@ -126,7 +126,7 @@
                                 </div>
                             }
 
-                            @if (userService.GetUser().Address != null)
+                            @if (!string.IsNullOrWhiteSpace(userService.GetUser().Address))
                             {
                                 <div class="mb-3">
                                     <label for="address" class="form-label">Address</label>
@@ -356,22 +356,24 @@
 
     public string GetEmailClaim(ClaimsPrincipal user)
     {
-        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email).Value;
+        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
     }
 
+    // The server only puts a claim in the token when the account has that value,
+    // so address and phone are often missing: treat a missing claim as empty.
     public string GetAddressClaim(ClaimsPrincipal user)
     {
-        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.StreetAddress).Value;
+        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.StreetAddress)?.Value;
     }
 
     public string GetPhoneNumberClaim(ClaimsPrincipal user)
     {
-        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.MobilePhone).Value;
+        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.MobilePhone)?.Value;
     }
 
     public string GetUsernameClaim(ClaimsPrincipal user)
     {
-        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name).Value;
+        return user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
     }
 
 

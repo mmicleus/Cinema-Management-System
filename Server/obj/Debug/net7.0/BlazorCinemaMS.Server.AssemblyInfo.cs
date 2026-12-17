@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorCinemaMS.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+077ef276da5939ef5808f97c92dc2ad28de75f20")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc96c2ff0e93fdf2da1b94394433dcfc99f9c80a")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorCinemaMS.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorCinemaMS.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

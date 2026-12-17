@@ -368,7 +368,7 @@
 		if(Filters.FromDate != null)
 		{
 			DateTime from;
-			if(Filters.FromTime != String.Empty)
+			if (!string.IsNullOrEmpty(Filters.FromTime))
 			{
 				TimeOnly timeOnly = TimeOnly.Parse(Filters.FromTime);
 				from = new DateTime(Filters.FromDate.Value.Year, Filters.FromDate.Value.Month, Filters.FromDate.Value.Day, timeOnly.Hour, timeOnly.Minute, timeOnly.Second);
@@ -385,19 +385,20 @@
 
 		if(Filters.ToDate != null)
 		{
-			DateTime to;
-			if (Filters.ToTime != String.Empty)
+			if (!string.IsNullOrEmpty(Filters.ToTime))
 			{
 				TimeOnly timeOnly = TimeOnly.Parse(Filters.ToTime);
-				to = new DateTime(Filters.ToDate.Value.Year, Filters.ToDate.Value.Month, Filters.ToDate.Value.Day, timeOnly.Hour, timeOnly.Minute, timeOnly.Second);
+				DateTime to = new DateTime(Filters.ToDate.Value.Year, Filters.ToDate.Value.Month, Filters.ToDate.Value.Day, timeOnly.Hour, timeOnly.Minute, timeOnly.Second);
 
+				SessionsOnDisplay = SessionsOnDisplay.Where(s => s.StartTime <= to).ToList();
 			}
 			else
 			{
-				to = new DateTime(Filters.ToDate.Value.Year, Filters.ToDate.Value.Month, Filters.ToDate.Value.Day);
-			}
+				// No end time: include the whole end day (anything starting before the next midnight).
+				DateTime nextDay = Filters.ToDate.Value.Date.AddDays(1);
 
-			SessionsOnDisplay = SessionsOnDisplay.Where(s => s.StartTime <= to).ToList();
+				SessionsOnDisplay = SessionsOnDisplay.Where(s => s.StartTime < nextDay).ToList();
+			}
 		}
 
 
