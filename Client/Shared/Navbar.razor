@@ -133,14 +133,18 @@
 	{
 		authState = await stateProvider.GetAuthenticationStateAsync();
 
-		if (authState.User.Identity.IsAuthenticated 
-			&& this._utility.IsOfRole("admin", authState.User.Claims))
+		if (authState.User.Identity?.IsAuthenticated != true)
+		{
+			// Not logged in: go to the login page, which sends admins on to /Admin after they log in.
+			_navManager.NavigateTo("/login");
+		}
+		else if (this._utility.IsOfRole("admin", authState.User.Claims))
 		{
 			_navManager.NavigateTo("/Admin");
 		}
 		else
 		{
-			ShowMessage(MessageCategory.Error, "You must be logged in as Admin to access this page", 4);
+			ShowMessage(MessageCategory.Error, "Your account doesn't have admin access. Log out and sign in with an admin account.", 4);
 		}
 	}
 

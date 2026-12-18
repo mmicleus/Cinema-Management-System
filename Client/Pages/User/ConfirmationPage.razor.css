@@ -13,6 +13,12 @@
         justify-content: center;
     }
 
+    /* The card sits in a centring flex row, so it would only be as wide as its content. */
+    .confirmation-container > div > .card {
+        width: 100%;
+        max-width: 800px;
+    }
+
     .confirmation-container h3#message {
         text-align: center;
         font-size: 1.8rem;

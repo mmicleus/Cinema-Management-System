@@ -878,8 +878,9 @@ H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\
 H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\refint\BlazorCinemaMS.Client.dll
 H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\BlazorCinemaMS.Client.pdb
 H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\ref\BlazorCinemaMS.Client.dll
-H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\2sr64rfiak-{0}-hw3tiiwcau-hw3tiiwcau.gz
-H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\rq1qx3a2gd-{0}-5cxc5m68ph-5cxc5m68ph.gz
-H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\7ibbd4sbon-{0}-y9l6y4q2s4-y9l6y4q2s4.gz
-H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\wl0cyulmba-{0}-mf4ewpiju6-mf4ewpiju6.gz
-H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\zwmx8enwtb-{0}-xpqi15b2mf-xpqi15b2mf.gz
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\scopedcss\Shared\SeatMap.razor.rz.scp.css
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\2sr64rfiak-{0}-5lcwdvhqxs-5lcwdvhqxs.gz
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\rq1qx3a2gd-{0}-m9arh1waab-m9arh1waab.gz
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\7ibbd4sbon-{0}-d98d7j5b4d-d98d7j5b4d.gz
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\wl0cyulmba-{0}-f121h4vx2o-f121h4vx2o.gz
+H:\Github projects\cinema management system\Cinema-Management-System\Client\obj\Debug\net7.0\compressed\zwmx8enwtb-{0}-y5oe0ki6hv-y5oe0ki6hv.gz

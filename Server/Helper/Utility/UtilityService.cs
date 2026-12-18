@@ -11,6 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using Org.BouncyCastle.Asn1.X509;
 using System;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -32,9 +33,11 @@ namespace BlazorCinemaMS.Server.Helper.Utility
             _config = config;
         }
 
-        public string GetFormattedMovieStartTime(DateTime time)
+        // e.g. "Thu, 17 December, 9:30 PM – 11:28 PM" (English regardless of the server's culture).
+        public string GetFormattedSessionTime(DateTime start, DateTime end)
         {
-            return time.ToString("ddd, dd MMMM");
+            return start.ToString("ddd, dd MMMM, h:mm tt", CultureInfo.InvariantCulture)
+                + " – " + end.ToString("h:mm tt", CultureInfo.InvariantCulture);
         }
 
         public string GetSeatAsHTML(SeatDTO seat)
@@ -50,7 +53,7 @@ namespace BlazorCinemaMS.Server.Helper.Utility
 
         public string GetBookingAsString(SessionAndBookingDTO booking)
         {   
-           return $"<div> <h2>{booking.Session.Movie.Title}</h2><span>{booking.Session.Venue.Branch.Name + " " + booking.Session.Venue.Name} </span> <br> <span> {GetFormattedMovieStartTime(booking.Session.StartTime)} </span> <div><h3><b>Seats:</b></h3> <div>{GetTicketsAsString(booking)}</div></div> <p><span><h3><b>Paid:</b></h3></span> <span>€{booking.Booking.TotalAmount}</span> </p><div>";
+           return $"<div> <h2>{booking.Session.Movie.Title}</h2><span>{booking.Session.Venue.Branch.Name + " " + booking.Session.Venue.Name} </span> <br> <span> {GetFormattedSessionTime(booking.Session.StartTime, booking.Session.EndTime)} </span> <div><h3><b>Seats:</b></h3> <div>{GetTicketsAsString(booking)}</div></div> <p><span><h3><b>Paid:</b></h3></span> <span>€{booking.Booking.TotalAmount}</span> </p><div>";
         }
 
         public string GetEmailBody(SessionAndBookingDTO data)

@@ -262,7 +262,7 @@
 						<li class="modal-reset-btn" data-bs-dismiss="modal" @onclick="@(()=>{ResetTime();})">Reset</li>
 						@foreach (SessionDTO session in MatchingSessions)
 						{
-							<li class="mb-3" data-bs-dismiss="modal" @onclick="@(()=>{SelectSession(session);})">@(session.StartTime.ToString("hh: mm tt"))</li>
+							<li class="mb-3" data-bs-dismiss="modal" @onclick="@(()=>{SelectSession(session);})">@(session.StartTime.ToString("hh:mm tt"))</li>
 						}
 					</ul>
 				}

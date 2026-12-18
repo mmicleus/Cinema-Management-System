@@ -43,7 +43,7 @@
 										<div class="col-12"><h3><b>@bk.Session.Movie.Title</b></h3></div>
 									</div>
 									<div class="row">
-										<div class="col-6">
+										<div class="col-12 col-lg-6">
 
 											<img class="card-img mb-3 mt-2" src="@bk.Session.Movie.BackdropPath" />
 
@@ -54,7 +54,7 @@
 												@bk.Session.StartTime.ToString("hh:mm tt") - @bk.Session.EndTime.ToString("hh:mm tt")
 											</h6>
 										</div>
-										<div class="col-6">
+										<div class="col-12 col-lg-6">
 											<h5 class="mb-4"><b>Amount Paid:</b> $@bk.TotalAmount</h5>
 
 
@@ -64,27 +64,17 @@
 											{
 												<p style="color:lightgray;">No Seats to display</p>
 											}
+											else if (bk.Session.Venue.Seats != null && bk.Session.Venue.Seats.Any())
+											{
+												BookingDTO booking = bk;
+												<SeatMap Session="bk.Session"
+														 HighlightedSeatIds="bk.Seats.Select(s => s.Id)"
+														 SeatTitle="@(seat => $"Seat {seat.Label}: paid ${_utility.GetSeatPriceByClass(seat.SeatClass, booking.Session.Pricing)}")" />
+											}
 											else
 											{
-												<div class="d-flex" style="flex-wrap:wrap;">
-													@foreach (SeatDTO seat in bk.Seats)
-													{
-														<div class="card p-3 d-flex flex-column align-items-center" style="width:fit-content;box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;">
-															@* <span><b>Seat Label: </b></span><span>@Seat.Label</span> *@
-
-															<span class="p-2 me-2 mb-2" style="border:1px solid gray;box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; width:fit-content;">
-																@seat.Label
-															</span>
-															<span class="d-flex">
-																<span><b>Paid: </b></span><span>$@_utility.GetSeatPriceByClass(seat.SeatClass,bk.Session.Pricing)</span>
-															</span>
-														</div>
-														@* <span class="p-2 me-2 mb-2" style="border:1px solid gray;">
-									@seat.Label
-									</span> *@
-													}
-												</div>
-
+												@* Seat layout couldn't be loaded: just list the booked seats. *@
+												<p>@string.Join(", ", bk.Seats.Select(s => s.Label))</p>
 											}
 										</div>
 									</div>

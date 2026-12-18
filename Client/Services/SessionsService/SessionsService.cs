@@ -334,22 +334,69 @@ namespace BlazorCinemaMS.Client.Services.SessionsService
 
             try
             {
-				IEnumerable<BookingDTO> bookings = await _httpClient.GetFromJsonAsync<IEnumerable<BookingDTO>>(url);
+				List<BookingDTO> bookings = (await _httpClient.GetFromJsonAsync<List<BookingDTO>>(url)) ?? new List<BookingDTO>();
+
+				// Each session, venue (with its seats) and branch is fetched once, and each level's
+				// requests run in parallel, instead of 3 requests one after another per booking.
+				var sessions = await FetchAllAsync(bookings.Select(b => b.SessionId),
+					// completeSessions (like the booking page): includes the session's bookings, so the
+					// seat map can show which seats other people have booked.
+					id => _httpClient.GetFromJsonAsync<SessionDTO>($"api/Admin/completeSessions/{id}"));
+
+				var venueIds = sessions.Values.Select(s => s.VenueId).Distinct().ToList();
+				var venuesTask = FetchAllAsync(venueIds,
+					id => _httpClient.GetFromJsonAsync<VenueDTO>($"api/Admin/venues/{id}"));
+				var seatsTask = FetchAllAsync(venueIds, GetVenueSeatsOrNull);
+				var venues = await venuesTask;
+				var seats = await seatsTask;
+
+				foreach (var (venueId, venue) in venues)
+					venue.Seats = seats.GetValueOrDefault(venueId);
+
+				var branches = await FetchAllAsync(venues.Values.Select(v => v.BranchId),
+					id => _httpClient.GetFromJsonAsync<BranchDTO>($"api/Admin/branches/{id}"));
+
+				foreach (VenueDTO venue in venues.Values)
+					venue.Branch = branches.GetValueOrDefault(venue.BranchId);
+
+				foreach (SessionDTO session in sessions.Values)
+					session.Venue = venues.GetValueOrDefault(session.VenueId);
 
 				foreach (BookingDTO booking in bookings)
-				{
-					booking.Session = await GetFullSessionByIdNoBookings(booking.SessionId);
-				}
+					booking.Session = sessions.GetValueOrDefault(booking.SessionId);
 
-				return bookings;
+				// A booking whose session couldn't be loaded can't be shown.
+				return bookings.Where(b => b.Session?.Venue?.Branch != null && b.Session.Movie != null).ToList();
 			}
             catch
             {
                 return new List<BookingDTO>();
             }
 
-			
-		} 
+
+		}
+
+
+		// Fetches every distinct id in parallel; ids whose request fails or returns nothing are left out.
+		private static async Task<Dictionary<int, T>> FetchAllAsync<T>(IEnumerable<int> ids, Func<int, Task<T?>> fetch)
+			where T : class
+		{
+			var distinctIds = ids.Distinct().ToList();
+			var results = await Task.WhenAll(distinctIds.Select(async id =>
+			{
+				try { return (id, value: await fetch(id)); }
+				catch { return (id, value: (T?)null); }
+			}));
+
+			return results.Where(r => r.value != null).ToDictionary(r => r.id, r => r.value!);
+		}
+
+		// The venue's seats in Id order (the row-by-row order the seat maps use), or null on failure.
+		private async Task<IEnumerable<SeatDTO>?> GetVenueSeatsOrNull(int venueId)
+		{
+			var seats = await _httpClient.GetFromJsonAsync<List<SeatDTO>>($"api/Admin/venueSeats/{venueId}");
+			return seats?.OrderBy(s => s.Id).ToList();
+		}
 
 
 

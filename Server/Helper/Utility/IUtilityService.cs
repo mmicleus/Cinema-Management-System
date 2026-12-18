@@ -8,7 +8,7 @@ namespace BlazorCinemaMS.Server.Helper.Utility
 {
 	public interface IUtilityService
 	{
-		string GetFormattedMovieStartTime(DateTime time);
+		string GetFormattedSessionTime(DateTime start, DateTime end);
 
 		string GetSeatAsHTML(SeatDTO seat);
 
